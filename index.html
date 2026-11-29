@@ -26,20 +26,27 @@
   <link rel="stylesheet" href="css/animations.css">
 
   <style>
-    /* Mobile UI & Complete Toggle Menu Safeguards */
+    /* Complete Full-Screen Mobile Toggle Menu & Overflow Fix */
     @media (max-width: 900px) {
       html, body {
         max-width: 100%;
         overflow-x: clip;
       }
+      body.menu-locked {
+        overflow: hidden !important;
+      }
       .hd {
         position: sticky;
         top: 0;
-        z-index: 1000;
+        z-index: 2000;
       }
       .hdi {
-        flex-wrap: wrap;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
         gap: 10px;
+        position: relative;
+        z-index: 2002;
       }
       .brand {
         max-width: calc(100% - 64px);
@@ -47,46 +54,102 @@
       .brand span {
         line-height: 1.25;
       }
+      .burger {
+        position: relative;
+        z-index: 2003;
+      }
       #menu {
         display: none;
-        width: 100%;
-        max-height: calc(100dvh - 76px);
-        overflow-y: auto;
+        position: fixed !important;
+        inset: 0 !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        width: 100vw !important;
+        height: 100dvh !important;
+        min-height: 100vh !important;
+        background: #0D1530 !important;
+        z-index: 2001 !important;
+        padding: 88px 22px 36px 22px !important;
+        overflow-y: auto !important;
         -webkit-overflow-scrolling: touch;
-        padding: 12px 0 18px;
+        box-sizing: border-box !important;
       }
       #menu.open,
       #menu.is-open,
       #menu.active {
         display: flex !important;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 10px;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        justify-content: flex-start !important;
+        gap: 12px !important;
       }
       #menu > ul {
-        display: flex;
-        flex-direction: column;
-        width: 100%;
-        gap: 4px;
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        list-style: none !important;
+        gap: 6px !important;
       }
-      #menu > ul > li,
+      #menu > ul > li {
+        width: 100% !important;
+        display: block !important;
+      }
       #menu > ul > li > a,
       #schoolBtn {
-        width: 100%;
-        text-align: left;
+        display: flex !important;
+        align-items: center;
+        justify-content: space-between;
+        width: 100% !important;
+        padding: 12px 14px !important;
+        font-size: 16px !important;
+        line-height: 1.4 !important;
+        text-align: left !important;
+        border-radius: 10px;
+        box-sizing: border-box !important;
       }
       #schoolSubmenu {
         position: static !important;
+        display: flex !important;
+        flex-direction: column !important;
         width: 100% !important;
+        margin: 4px 0 6px 0 !important;
+        padding: 6px 0 6px 16px !important;
+        border-left: 2px solid rgba(255, 255, 255, 0.25);
+        background: rgba(255, 255, 255, 0.04) !important;
         box-shadow: none !important;
-        transform: none !important;
-        padding-left: 12px;
-      }
-      #schoolDropdown.open #schoolSubmenu {
-        display: block !important;
         opacity: 1 !important;
         visibility: visible !important;
         pointer-events: auto !important;
+        transform: none !important;
+        max-height: none !important;
+        height: auto !important;
+        overflow: visible !important;
+        gap: 4px !important;
+      }
+      #schoolDropdown.collapsed #schoolSubmenu {
+        display: none !important;
+      }
+      #schoolSubmenu li,
+      #schoolSubmenu li a {
+        width: 100% !important;
+        display: block !important;
+        padding: 9px 12px !important;
+        font-size: 15px !important;
+        line-height: 1.4 !important;
+        box-sizing: border-box !important;
+      }
+      #menu .lang,
+      #menu > .btn {
+        width: 100% !important;
+        text-align: center !important;
+        justify-content: center !important;
+        padding: 13px 16px !important;
+        margin-top: 4px !important;
+        box-sizing: border-box !important;
       }
       .ft a[href^="mailto:"],
       .ft p {
@@ -196,7 +259,7 @@
       </div>
       <div>
         <p><span class="en">Our school fosters curiosity, creativity and excellence. Holistic learning nurtures intellectual, emotional, social and creative growth in a supportive and innovative environment.</span><span class="gu" lang="gu">અમારી શાળા જિજ્ઞાસા, સર્જનાત્મકતા અને શ્રેષ્ઠતાને પ્રોત્સાહન આપે છે. સર્વાંગી શિક્ષણ દ્વારા સહાયક અને નવીન વાતાવરણમાં બૌદ્ધિક, ભાવનાત્મક, સામાજિક અને સર્જનાત્મક વિકાસ થાય છે.</span></p>
-        <p><span class="en">We equip students with practical skills and career guidance for a dynamic world.</span><span class="gu" lang="gu">અમે વિદ્યાર્થીઓને વ્યવહારુ કૌશલ્યો અને કારકિર્દી માર્ગદર્શનથી ગતિશીલ વિશ્વ માટે તૈયાર કરીએ છીએ.</span></p>
+        <p><span class="en">We equip students with practical skills and career guidance for a dynamic world.</span><span class="gu" lang="gu">અમે વિદ્યાર્થીઓને વ્યવહારુ કૌશલ્યો અને કારકિર્દી માર્ગદશનથી ગતિશીલ વિશ્વ માટે તૈયાર કરીએ છીએ.</span></p>
         <a class="btn line" href="about.html"><span class="en">About the School</span><span class="gu" lang="gu">શાળા વિશે</span></a>
       </div>
     </div>
@@ -371,6 +434,7 @@
     burger.setAttribute('aria-expanded', 'false');
     burger.classList.remove('open', 'is-open', 'active');
     menu.classList.remove('open', 'is-open', 'active');
+    document.body.classList.remove('menu-locked');
     closeDropdown();
   }
 
@@ -379,28 +443,32 @@
     burger.setAttribute('aria-expanded', 'true');
     burger.classList.add('open');
     menu.classList.add('open');
+    document.body.classList.add('menu-locked');
+    if (dd && btn && sub && isMobile()) {
+      dd.classList.remove('collapsed');
+      dd.classList.add('open');
+      btn.setAttribute('aria-expanded', 'true');
+      sub.style.display = 'flex';
+    }
   }
 
   function closeDropdown() {
     if (!dd || !btn || !sub) return;
     dd.classList.remove('open', 'is-open', 'active');
+    dd.classList.add('collapsed');
     btn.setAttribute('aria-expanded', 'false');
-    if (!isMobile()) {
-      sub.style.display = 'none';
-    } else {
-      sub.style.display = '';
-    }
+    sub.style.display = 'none';
   }
 
   function openDropdown() {
     if (!dd || !btn || !sub) return;
+    dd.classList.remove('collapsed');
     dd.classList.add('open');
     btn.setAttribute('aria-expanded', 'true');
-    if (!isMobile()) {
-      sub.style.display = 'block';
-    } else {
-      sub.style.display = '';
-    }
+    sub.style.display = isMobile() ? 'flex' : 'block';
+    sub.style.opacity = '1';
+    sub.style.visibility = 'visible';
+    sub.style.pointerEvents = 'auto';
   }
 
   if (burger && menu) {
@@ -422,7 +490,7 @@
     btn.addEventListener('click', function(e) {
       e.preventDefault();
       e.stopPropagation();
-      var isOpen = dd.classList.contains('open') || btn.getAttribute('aria-expanded') === 'true';
+      var isOpen = dd.classList.contains('open') && !dd.classList.contains('collapsed');
       if (isOpen) {
         closeDropdown();
       } else {
@@ -456,13 +524,8 @@
   }, { passive: true });
 
   document.addEventListener('click', function(e) {
-    if (dd && !dd.contains(e.target)) {
+    if (!isMobile() && dd && !dd.contains(e.target)) {
       closeDropdown();
-    }
-    if (isMobile() && menu && burger && menu.classList.contains('open')) {
-      if (!menu.contains(e.target) && !burger.contains(e.target)) {
-        closeMenu();
-      }
     }
   });
 })();
