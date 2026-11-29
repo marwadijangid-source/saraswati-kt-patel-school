@@ -26,6 +26,76 @@
   <link rel="stylesheet" href="css/animations.css">
 
   <style>
+    /* Mobile UI & Complete Toggle Menu Safeguards */
+    @media (max-width: 900px) {
+      html, body {
+        max-width: 100%;
+        overflow-x: clip;
+      }
+      .hd {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+      .hdi {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .brand {
+        max-width: calc(100% - 64px);
+      }
+      .brand span {
+        line-height: 1.25;
+      }
+      #menu {
+        display: none;
+        width: 100%;
+        max-height: calc(100dvh - 76px);
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        padding: 12px 0 18px;
+      }
+      #menu.open,
+      #menu.is-open,
+      #menu.active {
+        display: flex !important;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+      #menu > ul {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        gap: 4px;
+      }
+      #menu > ul > li,
+      #menu > ul > li > a,
+      #schoolBtn {
+        width: 100%;
+        text-align: left;
+      }
+      #schoolSubmenu {
+        position: static !important;
+        width: 100% !important;
+        box-shadow: none !important;
+        transform: none !important;
+        padding-left: 12px;
+      }
+      #schoolDropdown.open #schoolSubmenu {
+        display: block !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        pointer-events: auto !important;
+      }
+      .ft a[href^="mailto:"],
+      .ft p {
+        overflow-wrap: anywhere;
+        word-break: break-word;
+        line-height: 1.5;
+      }
+    }
+
     /* Mobile Touch Horizontal Swipe / Side Scroll for Gallery Strip */
     @media (max-width: 768px) {
       .strip {
@@ -41,7 +111,7 @@
         display: none; /* Chrome, Safari */
       }
       .strip .sc {
-        min-width: 260px;
+        min-width: min(260px, 78vw);
         flex: 0 0 auto;
         scroll-snap-align: start;
       }
@@ -286,65 +356,113 @@
 <script src="js/navigation.js" defer></script>
 <script>
 (function(){
+  var burger = document.getElementById('burger');
+  var menu = document.getElementById('menu');
   var dd = document.getElementById('schoolDropdown');
   var btn = document.getElementById('schoolBtn');
   var sub = document.getElementById('schoolSubmenu');
-  if (!dd || !btn || !sub) return;
 
-  var scrollLockHover = false;
+  function isMobile() {
+    return window.innerWidth <= 900;
+  }
+
+  function closeMenu() {
+    if (!burger || !menu) return;
+    burger.setAttribute('aria-expanded', 'false');
+    burger.classList.remove('open', 'is-open', 'active');
+    menu.classList.remove('open', 'is-open', 'active');
+    closeDropdown();
+  }
+
+  function openMenu() {
+    if (!burger || !menu) return;
+    burger.setAttribute('aria-expanded', 'true');
+    burger.classList.add('open');
+    menu.classList.add('open');
+  }
 
   function closeDropdown() {
+    if (!dd || !btn || !sub) return;
     dd.classList.remove('open', 'is-open', 'active');
     btn.setAttribute('aria-expanded', 'false');
-    sub.style.display = 'none';
-    sub.style.opacity = '';
-    sub.style.visibility = '';
-    sub.style.pointerEvents = '';
+    if (!isMobile()) {
+      sub.style.display = 'none';
+    } else {
+      sub.style.display = '';
+    }
   }
 
   function openDropdown() {
-    scrollLockHover = false;
+    if (!dd || !btn || !sub) return;
     dd.classList.add('open');
     btn.setAttribute('aria-expanded', 'true');
-    sub.style.display = 'block';
-    sub.style.opacity = '1';
-    sub.style.visibility = 'visible';
-    sub.style.pointerEvents = 'auto';
+    if (!isMobile()) {
+      sub.style.display = 'block';
+    } else {
+      sub.style.display = '';
+    }
   }
 
-  closeDropdown();
+  if (burger && menu) {
+    burger.addEventListener('click', function(e) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      var expanded = burger.getAttribute('aria-expanded') === 'true';
+      if (expanded) {
+        closeMenu();
+      } else {
+        openMenu();
+      }
+    }, true);
+  }
 
-  btn.addEventListener('click', function(e) {
-    e.preventDefault();
-    e.stopPropagation();
-    var isOpen = btn.getAttribute('aria-expanded') === 'true' || sub.style.display === 'block';
-    if (isOpen) {
-      closeDropdown();
-    } else {
-      openDropdown();
-    }
-  });
-
-  dd.addEventListener('mouseenter', function() {
-    if (!scrollLockHover) {
-      openDropdown();
-    }
-  });
-
-  dd.addEventListener('mouseleave', function() {
-    scrollLockHover = false;
+  if (dd && btn && sub) {
     closeDropdown();
-  });
+
+    btn.addEventListener('click', function(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      var isOpen = dd.classList.contains('open') || btn.getAttribute('aria-expanded') === 'true';
+      if (isOpen) {
+        closeDropdown();
+      } else {
+        openDropdown();
+      }
+    });
+
+    dd.addEventListener('mouseenter', function() {
+      if (!isMobile()) {
+        openDropdown();
+      }
+    });
+
+    dd.addEventListener('mouseleave', function() {
+      if (!isMobile()) {
+        closeDropdown();
+      }
+    });
+  }
 
   window.addEventListener('scroll', function() {
-    scrollLockHover = true;
-    closeDropdown();
+    if (!isMobile()) {
+      closeDropdown();
+    }
+  }, { passive: true });
+
+  window.addEventListener('resize', function() {
+    if (!isMobile()) {
+      closeMenu();
+    }
   }, { passive: true });
 
   document.addEventListener('click', function(e) {
-    if (!dd.contains(e.target)) {
-      scrollLockHover = false;
+    if (dd && !dd.contains(e.target)) {
       closeDropdown();
+    }
+    if (isMobile() && menu && burger && menu.classList.contains('open')) {
+      if (!menu.contains(e.target) && !burger.contains(e.target)) {
+        closeMenu();
+      }
     }
   });
 })();
