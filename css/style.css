@@ -65,3 +65,19 @@ dialog{border:0;padding:0;background:transparent;max-width:100vw;max-height:100v
 .ft{background:var(--navy);color:#c9d2e8;padding:4rem 0 2rem;font-size:.95rem}.ft h3{color:#fff;font-size:1.1rem}.ft a{color:#e8ecf6}.fg{display:grid;grid-template-columns:1.3fr 1fr 1fr .8fr;gap:2.5rem}.cp{border-top:1px solid #ffffff26;margin:2.5rem 0 0;padding-top:1.5rem;font-size:.85rem}
 .wfab{position:fixed;right:1rem;bottom:1rem;width:58px;height:58px;border-radius:50%;background:#1e8a4c;color:#fff;display:flex;align-items:center;justify-content:center;z-index:40;box-shadow:0 8px 20px #0005,0 0 0 0 #1e8a4c88;animation:pulse 2.5s infinite}.wfab svg{width:28px;height:28px}
 #top{position:fixed;right:1.2rem;bottom:5.4rem;width:44px;height:44px;border:2px solid var(--gold);background:var(--navy);color:var(--gold);font-size:1.3rem;cursor:pointer;z-index:40;border-radius:50%}
+
+@media (max-width:900px){
+  .g2,.fg,.form{grid-template-columns:1fr}
+  .burger{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;position:relative;z-index:2003}
+  #menu{display:none;position:fixed;inset:0;width:100vw;height:100dvh;background:var(--navy);flex-direction:column;align-items:stretch;justify-content:flex-start;gap:.75rem;padding:5.5rem 1.4rem 2.2rem;overflow-y:auto;-webkit-overflow-scrolling:touch;z-index:2001}
+  #menu.open,#menu.is-open,#menu.active{display:flex}
+  #menu ul{flex-direction:column;align-items:stretch;gap:.35rem;width:100%}
+  #menu a:not(.btn),#menu .dd>button{display:flex;justify-content:space-between;align-items:center;width:100%;padding:.75rem .9rem;text-align:left;border-bottom:0;border-radius:10px}
+  .dd ul{position:static;min-width:0;width:100%;margin:.25rem 0 .4rem;padding:.35rem 0 .35rem 1rem;border:0;border-left:2px solid var(--gold);border-radius:0;background:#ffffff08;display:none}
+  .dd.open ul{display:flex}
+  .dd ul a{white-space:normal;padding:.55rem .75rem}
+  #menu .lang,#menu .btn{width:100%;text-align:center;justify-content:center}
+  .scene{height:min(380px,78vw)}
+  .stack{transform:scale(.76) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+  .ft{padding-bottom:7.5rem}
+}
