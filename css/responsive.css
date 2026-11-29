@@ -1,3 +1,198 @@
-@media (max-width:1100px){.burger{display:block}#menu{position:fixed;inset:76px 0 0 0;background:var(--navy);flex-direction:column;align-items:stretch;padding:1.5rem 1.5rem 3rem;overflow:auto;transform:translateX(100%);visibility:hidden;transition:transform .3s,visibility .3s}#menu.open{transform:none;visibility:visible}#menu ul{flex-direction:column;align-items:stretch;gap:0}#menu a:not(.btn),#menu .dd>button{display:block;width:100%;text-align:left;padding:.9rem 0;font-size:1.05rem;border-bottom:1px solid #ffffff1f}.dd ul{position:static;display:flex;border:0;padding:0 0 0 1rem}#menu .btn{text-align:center;margin-top:1.2rem}.lang{align-self:flex-start;margin-top:1rem}}
-@media (max-width:800px){.g2{grid-template-columns:1fr}.fg{grid-template-columns:1fr 1fr}.form{grid-template-columns:1fr}.row{grid-template-columns:1fr}.brand small{display:none}.scene{height:420px;margin-top:1rem}.stack{width:220px;height:220px}.f1{width:120px;height:86px;left:-70px}.f2{width:104px;height:130px;right:-60px}.f3{width:120px;height:86px;left:-30px;bottom:-80px}.sc{height:320px}.gi img{height:230px}}
-@media (max-width:520px){.fg{grid-template-columns:1fr}.btn{width:100%;text-align:center}.acts{flex-direction:column}body{font-size:1rem}}
+/* iOS Native Look, Spring Physics & Safe-Area Support */
+html {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--sans);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.hd {
+  background: rgba(13, 21, 48, 0.78) !important;
+  backdrop-filter: saturate(180%) blur(20px) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(20px) !important;
+  border-bottom: 0.5px solid rgba(242, 182, 50, 0.35) !important;
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.btn, .lang, .burger, .chip, .soc, .wfab, #top {
+  transition: transform 0.22s cubic-bezier(0.32, 0.72, 0, 1), background-color 0.2s ease, opacity 0.2s ease !important;
+}
+
+.btn:active, .lang:active, .burger:active, .chip:active, .soc:active, .wfab:active, #top:active {
+  transform: scale(0.95) !important;
+}
+
+@media (max-width: 900px) {
+  .burger {
+    display: inline-flex !important;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 0.5px solid rgba(255, 255, 255, 0.22) !important;
+    z-index: 2003;
+  }
+
+  /* iOS Full-Screen Frosted Sheet Toggle Menu */
+  #menu {
+    display: flex !important;
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100dvh !important;
+    background: rgba(13, 21, 48, 0.92) !important;
+    backdrop-filter: saturate(180%) blur(24px) !important;
+    -webkit-backdrop-filter: saturate(180%) blur(24px) !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    padding: calc(84px + env(safe-area-inset-top, 0px)) 18px calc(32px + env(safe-area-inset-bottom, 0px)) 18px !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    z-index: 2001 !important;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-14px) scale(0.98);
+    pointer-events: none;
+    transition: opacity 0.32s cubic-bezier(0.32, 0.72, 0, 1), transform 0.36s cubic-bezier(0.32, 0.72, 0, 1), visibility 0.32s !important;
+  }
+
+  #menu.open,
+  #menu.is-open,
+  #menu.active {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: translateY(0) scale(1) !important;
+    pointer-events: auto !important;
+  }
+
+  /* iOS Settings-Style Grouped Card List */
+  #menu > ul {
+    display: flex !important;
+    flex-direction: column !important;
+    background: rgba(255, 255, 255, 0.06);
+    border: 0.5px solid rgba(255, 255, 255, 0.14);
+    border-radius: 18px;
+    overflow: hidden;
+    gap: 0 !important;
+  }
+
+  #menu > ul > li {
+    border-bottom: 0.5px solid rgba(255, 255, 255, 0.12);
+  }
+
+  #menu > ul > li:last-child {
+    border-bottom: 0;
+  }
+
+  #menu a:not(.btn),
+  #menu .dd > button {
+    display: flex !important;
+    justify-content: space-between;
+    align-items: center;
+    width: 100% !important;
+    padding: 14px 16px !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.01em;
+    border-bottom: 0 !important;
+  }
+
+  #menu a:not(.btn):active,
+  #menu .dd > button:active {
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  /* iOS Nested Submenu List */
+  .dd ul {
+    position: static !important;
+    display: none;
+    flex-direction: column !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    background: rgba(0, 0, 0, 0.22) !important;
+    border: 0 !important;
+    border-top: 0.5px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 0 !important;
+    padding: 4px 0 4px 14px !important;
+    margin: 0 !important;
+  }
+
+  .dd.open ul {
+    display: flex !important;
+  }
+
+  .dd ul a {
+    padding: 11px 16px !important;
+    font-size: 15px !important;
+    color: rgba(232, 236, 246, 0.88) !important;
+  }
+
+  .lang {
+    width: 100% !important;
+    padding: 13px 16px !important;
+    margin-top: 14px !important;
+    border-radius: 14px !important;
+    background: rgba(255, 255, 255, 0.1) !important;
+  }
+
+  #menu > .btn {
+    width: 100% !important;
+    text-align: center !important;
+    padding: 14px 18px !important;
+    margin-top: 10px !important;
+    border-radius: 14px !important;
+    box-shadow: 0 8px 20px -6px rgba(242, 182, 50, 0.45) !important;
+  }
+}
+
+@media (max-width: 800px) {
+  .g2 { grid-template-columns: 1fr; }
+  .fg { grid-template-columns: 1fr 1fr; }
+  .form { grid-template-columns: 1fr; }
+  .row { grid-template-columns: 1fr; }
+  .brand small { display: none; }
+  .scene { height: 390px; margin-top: 1rem; }
+  .stack { width: 220px; height: 220px; }
+  .f1 { width: 120px; height: 86px; left: -70px; }
+  .f2 { width: 104px; height: 130px; right: -60px; }
+  .f3 { width: 120px; height: 86px; left: -30px; bottom: -80px; }
+
+  /* iOS Smooth Cards & Pill Buttons */
+  .pc, .fc, .cc, .stats div, .sc, .gi, .frame2 {
+    border-radius: 22px !important;
+  }
+  .btn {
+    border-radius: 14px !important;
+    box-shadow: 0 10px 22px -10px rgba(0, 0, 0, 0.35) !important;
+  }
+  .btn:hover, .btn:active {
+    transform: scale(0.97) !important;
+  }
+  .sc { height: 320px; }
+  .gi img { height: 230px; }
+  .wfab {
+    bottom: calc(1rem + env(safe-area-inset-bottom, 0px)) !important;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28) !important;
+  }
+  #top {
+    bottom: calc(5.2rem + env(safe-area-inset-bottom, 0px)) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    background: rgba(13, 21, 48, 0.85) !important;
+  }
+}
+
+@media (max-width: 520px) {
+  .fg { grid-template-columns: 1fr; }
+  .btn { width: 100%; text-align: center; }
+  .acts { flex-direction: column; }
+  body { font-size: 1rem; }
+}
