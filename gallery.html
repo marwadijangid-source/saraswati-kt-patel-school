@@ -13,7 +13,7 @@
   <meta property="og:title" content="School Gallery | Saraswati & K.T. Patel School">
   <meta property="og:description" content="Photo gallery of Saraswati & K.T. Patel School, Chandlodiya, Ahmedabad: school building, events, activities, teachers and achievements.">
   <meta property="og:url" content="https://saraswati-ktpatelschool.com/gallery.html">
-  <meta property="og:image" content="https://saraswati-ktpatelschool.com/assets/images/NEW LOGO.jpg">
+  <meta property="og:image" content="https://saraswati-ktpatelschool.com/assets/images/NEW%20LOGO.jpg">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="School Gallery | Saraswati & K.T. Patel School">
   <meta name="twitter:description" content="Photo gallery of Saraswati & K.T. Patel School, Chandlodiya, Ahmedabad: school building, events, activities, teachers and achievements.">
@@ -121,6 +121,54 @@
       font-size: 1.35rem;
       color: #0D1530;
     }
+
+    /* Render Open Album Photos as Full Album-Style Cards */
+    #photosView .gg {
+      display: grid !important;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)) !important;
+      gap: 24px !important;
+      margin-top: 20px !important;
+    }
+    #photosView .gi {
+      display: flex !important;
+      flex-direction: column !important;
+      width: 100% !important;
+      height: auto !important;
+      min-height: 0 !important;
+      background: #ffffff !important;
+      border-radius: 14px !important;
+      overflow: hidden !important;
+      box-shadow: 0 6px 20px rgba(13, 21, 48, 0.08) !important;
+      border: 1px solid rgba(13, 21, 48, 0.08) !important;
+      padding: 0 !important;
+      text-align: left !important;
+      cursor: pointer;
+      transform: none !important;
+    }
+    #photosView .gi[hidden] {
+      display: none !important;
+    }
+    #photosView .gi img {
+      display: block !important;
+      width: 100% !important;
+      aspect-ratio: 4 / 3 !important;
+      height: auto !important;
+      min-height: 200px !important;
+      object-fit: cover !important;
+    }
+    #photosView .gi > span {
+      position: static !important;
+      inset: auto !important;
+      display: block !important;
+      padding: 14px 16px !important;
+      background: #ffffff !important;
+      color: #0D1530 !important;
+      font-weight: 700 !important;
+      font-size: 1.02rem !important;
+      line-height: 1.4 !important;
+      text-align: left !important;
+    }
+
     .dd > ul,
     .dd:hover > ul {
       display: none !important;
@@ -129,65 +177,12 @@
       pointer-events: none !important;
     }
     .dd.is-open > ul,
-    .dd.is-open:hover > ul {
+    .dd.is-open:hover > ul,
+    .dd.open > ul {
       display: block !important;
       opacity: 1 !important;
       visibility: visible !important;
       pointer-events: auto !important;
-    }
-
-    /* ===== Photo grid fix: View All / album photos ===== */
-    #photosView .gg {
-      display: grid !important;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)) !important;
-      gap: 24px !important;
-      margin-top: 20px;
-      column-count: auto !important;
-      columns: auto !important;
-    }
-    #photosView .gg .gi {
-      display: flex !important;
-      flex-direction: column !important;
-      width: 100% !important;
-      height: auto !important;
-      min-height: 0 !important;
-      padding: 0 !important;
-      margin: 0 !important;
-      background: #ffffff !important;
-      border: 1px solid rgba(13, 21, 48, 0.08) !important;
-      border-radius: 14px !important;
-      overflow: hidden !important;
-      box-shadow: 0 6px 20px rgba(13, 21, 48, 0.08) !important;
-      text-align: left;
-      cursor: pointer;
-    }
-    #photosView .gg .gi[hidden] {
-      display: none !important;
-    }
-    #photosView .gg .gi img {
-      display: block !important;
-      width: 100% !important;
-      height: auto !important;
-      aspect-ratio: 4 / 3 !important;
-      object-fit: cover !important;
-      object-position: center !important;
-      background: #f1f3f8;
-      opacity: 1 !important;
-      visibility: visible !important;
-      border-radius: 0 !important;
-      flex: 0 0 auto;
-    }
-    #photosView .gg .gi > span {
-      display: block !important;
-      position: static !important;
-      padding: 14px 16px !important;
-      background: #ffffff !important;
-      color: #0D1530 !important;
-      font-size: 0.95rem;
-      font-weight: 600;
-      line-height: 1.35;
-      opacity: 1 !important;
-      transform: none !important;
     }
   </style>
 
@@ -537,23 +532,48 @@
       const backBtn = document.getElementById('backToAlbums');
       const heading = document.getElementById('activeAlbumHeading');
 
+      function forceShowPhotosView() {
+        if (!photosView) return;
+        photosView.hidden = false;
+        photosView.removeAttribute('hidden');
+        photosView.style.display = 'block';
+        photosView.querySelectorAll('.gg .gi:not([hidden]) img').forEach((img) => {
+          img.loading = 'eager';
+          img.style.display = 'block';
+          img.style.width = '100%';
+          img.style.height = 'auto';
+          img.style.aspectRatio = '4 / 3';
+          img.style.objectFit = 'cover';
+        });
+      }
+
       document.querySelectorAll('[data-open-album]').forEach(card => {
         card.addEventListener('click', () => {
           const cat = card.getAttribute('data-open-album');
           const titleEl = card.querySelector('h3');
           if (titleEl && heading) heading.innerHTML = titleEl.innerHTML;
-          if (albumsView) albumsView.hidden = true;
-          document.querySelectorAll('#photosView .gg .gi img').forEach(img => { img.loading = 'eager'; });
-          if (photosView) photosView.hidden = false;
+          if (albumsView) {
+            albumsView.hidden = true;
+            albumsView.style.display = 'none';
+          }
+          forceShowPhotosView();
           const chip = document.querySelector(`.flt .chip[data-f="${cat}"]`);
           if (chip) chip.click();
+          requestAnimationFrame(forceShowPhotosView);
         });
       });
 
       if (backBtn) {
         backBtn.addEventListener('click', () => {
-          if (photosView) photosView.hidden = true;
-          if (albumsView) albumsView.hidden = false;
+          if (photosView) {
+            photosView.hidden = true;
+            photosView.style.display = 'none';
+          }
+          if (albumsView) {
+            albumsView.hidden = false;
+            albumsView.removeAttribute('hidden');
+            albumsView.style.display = '';
+          }
         });
       }
     });
