@@ -28,7 +28,7 @@
     /* Album-wise Layout Styling */
     .album-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
       gap: 24px;
       margin-top: 20px;
     }
@@ -125,7 +125,7 @@
     /* Render Open Album Photos as Full Album-Style Cards */
     #photosView .gg {
       display: grid !important;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)) !important;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)) !important;
       gap: 24px !important;
       margin-top: 20px !important;
     }
@@ -144,28 +144,30 @@
       text-align: left !important;
       cursor: pointer;
       transform: none !important;
+      opacity: 1 !important;
     }
     #photosView .gi[hidden] {
       display: none !important;
     }
-    #photosView .gi img {
+    #photosView .gi > img {
       display: block !important;
       width: 100% !important;
-      aspect-ratio: 4 / 3 !important;
-      height: auto !important;
-      min-height: 200px !important;
+      height: 220px !important;
+      min-height: 220px !important;
+      max-height: 240px !important;
       object-fit: cover !important;
+      background: #f1f3f8 !important;
     }
     #photosView .gi > span {
       position: static !important;
       inset: auto !important;
       display: block !important;
-      padding: 14px 16px !important;
+      padding: 16px 18px !important;
       background: #ffffff !important;
       color: #0D1530 !important;
       font-weight: 700 !important;
-      font-size: 1.02rem !important;
-      line-height: 1.4 !important;
+      font-size: 1.05rem !important;
+      line-height: 1.35 !important;
       text-align: left !important;
     }
 
@@ -368,72 +370,72 @@
 
           <div class="gg">
             <button type="button" class="gi tilt" data-cat="building" data-full="assets/images/building.webp" data-w="224" data-h="298" data-en="School building" data-gu="અમારી શાળાની ઇમારત">
-              <img src="assets/images/building-600.webp" width="224" height="298" alt="School building" loading="lazy" decoding="async">
+              <img src="assets/images/building-600.webp" alt="School building" decoding="async">
               <span><span class="en">School building</span><span class="gu" lang="gu">અમારી શાળાની ઇમારત</span></span>
             </button>
 
             <button type="button" class="gi tilt" data-cat="celebrations" data-full="assets/images/diwali.webp" data-w="1200" data-h="900" data-en="Diwali celebration: the school lit up" data-gu="દિવાળી ઉજવણી: રોશનીથી ઝગમગતી શાળા">
-              <img src="assets/images/diwali-600.webp" width="600" height="450" alt="Diwali celebration: the school lit up" loading="lazy" decoding="async">
+              <img src="assets/images/diwali-600.webp" alt="Diwali celebration: the school lit up" decoding="async">
               <span><span class="en">Diwali celebration: the school lit up</span><span class="gu" lang="gu">દિવાળી ઉજવણી: રોશનીથી ઝગમગતી શાળા</span></span>
             </button>
 
             <button type="button" class="gi tilt" data-cat="activities" data-full="assets/images/kite.webp" data-w="1200" data-h="900" data-en="Kite-making activity" data-gu="પતંગ બનાવવાની પ્રવૃત્તિ">
-              <img src="assets/images/kite-600.webp" width="600" height="450" alt="Kite-making activity" loading="lazy" decoding="async">
+              <img src="assets/images/kite-600.webp" alt="Kite-making activity" decoding="async">
               <span><span class="en">Kite-making activity</span><span class="gu" lang="gu">પતંગ બનાવવાની પ્રવૃત્તિ</span></span>
             </button>
 
             <button type="button" class="gi tilt" data-cat="classrooms" data-full="assets/images/recess.webp" data-w="1200" data-h="900" data-en="Recess time in class" data-gu="ક્લાસમાં રિસેસનો સમય">
-              <img src="assets/images/recess-600.webp" width="600" height="450" alt="Recess time in class" loading="lazy" decoding="async">
+              <img src="assets/images/recess-600.webp" alt="Recess time in class" decoding="async">
               <span><span class="en">Recess time in class</span><span class="gu" lang="gu">ક્લાસમાં રિસેસનો સમય</span></span>
             </button>
 
             <button type="button" class="gi tilt" data-cat="transport" data-full="assets/images/bus.webp" data-w="1200" data-h="900" data-en="School bus" data-gu="શાળાની બસ">
-              <img src="assets/images/bus-600.webp" width="600" height="450" alt="School bus" loading="lazy" decoding="async">
+              <img src="assets/images/bus-600.webp" alt="School bus" decoding="async">
               <span><span class="en">School bus</span><span class="gu" lang="gu">શાળાની બસ</span></span>
             </button>
 
             <button type="button" class="gi tilt" data-cat="teachers" data-full="assets/images/teachers.webp" data-w="1200" data-h="676" data-en="Our teaching staff" data-gu="અમારો શિક્ષકગણ">
-              <img src="assets/images/teachers-600.webp" width="600" height="338" alt="Our teaching staff" loading="lazy" decoding="async">
+              <img src="assets/images/teachers-600.webp" alt="Our teaching staff" decoding="async">
               <span><span class="en">Our teaching staff</span><span class="gu" lang="gu">અમારો શિક્ષકગણ</span></span>
             </button>
 
             <button type="button" class="gi tilt" data-cat="activities" data-full="assets/images/v-hall.webp" data-w="640" data-h="480" data-en="Students at an educational programme" data-gu="શૈક્ષણિક કાર્યક્રમમાં વિદ્યાર્થીઓ">
-              <img src="assets/images/v-hall-600.webp" width="600" height="450" alt="Students at an educational programme" loading="lazy" decoding="async">
+              <img src="assets/images/v-hall-600.webp" alt="Students at an educational programme" decoding="async">
               <span><span class="en">Students at an educational programme</span><span class="gu" lang="gu">શૈક્ષણિક કાર્યક્રમમાં વિદ્યાર્થીઓ</span></span>
             </button>
 
             <button type="button" class="gi tilt" data-cat="activities" data-full="assets/images/v-campus.webp" data-w="640" data-h="480" data-en="Educational visit: university campus" data-gu="શૈક્ષણિક મુલાકાત: યુનિવર્સિટી કેમ્પસ">
-              <img src="assets/images/v-campus-600.webp" width="600" height="450" alt="Educational visit: university campus" loading="lazy" decoding="async">
+              <img src="assets/images/v-campus-600.webp" alt="Educational visit: university campus" decoding="async">
               <span><span class="en">Educational visit: university campus</span><span class="gu" lang="gu">શૈક્ષણિક મુલાકાત: યુનિવર્સિટી કેમ્પસ</span></span>
             </button>
 
             <button type="button" class="gi tilt" data-cat="activities" data-full="assets/images/v-plane.webp" data-w="640" data-h="640" data-en="Students on an educational visit" data-gu="શૈક્ષણિક મુલાકાતમાં વિદ્યાર્થીઓ">
-              <img src="assets/images/v-plane-600.webp" width="600" height="600" alt="Students on an educational visit" loading="lazy" decoding="async">
+              <img src="assets/images/v-plane-600.webp" alt="Students on an educational visit" decoding="async">
               <span><span class="en">Students on an educational visit</span><span class="gu" lang="gu">શૈક્ષણિક મુલાકાતમાં વિદ્યાર્થીઓ</span></span>
             </button>
 
             <button type="button" class="gi tilt" data-cat="teachers" data-full="assets/images/v-plaque.webp" data-w="640" data-h="360" data-en="Educators on an institutional visit" data-gu="સંસ્થાની મુલાકાતે શિક્ષકો">
-              <img src="assets/images/v-plaque-600.webp" width="600" height="338" alt="Educators on an institutional visit" loading="lazy" decoding="async">
+              <img src="assets/images/v-plaque-600.webp" alt="Educators on an institutional visit" decoding="async">
               <span><span class="en">Educators on an institutional visit</span><span class="gu" lang="gu">સંસ્થાની મુલાકાતે શિક્ષકો</span></span>
             </button>
 
             <button type="button" class="gi tilt" data-cat="events" data-full="assets/images/seminar.webp" data-w="640" data-h="480" data-en="Educators’ seminar" data-gu="શિક્ષકો માટે સેમિનાર">
-              <img src="assets/images/seminar-600.webp" width="600" height="450" alt="Educators’ seminar" loading="lazy" decoding="async">
+              <img src="assets/images/seminar-600.webp" alt="Educators’ seminar" decoding="async">
               <span><span class="en">Educators’ seminar</span><span class="gu" lang="gu">શિક્ષકો માટે સેમિનાર</span></span>
             </button>
 
             <button type="button" class="gi tilt" data-cat="events" data-full="assets/images/speaker.webp" data-w="640" data-h="480" data-en="Seminar: giving students a learning experience" data-gu="સેમિનાર: વિદ્યાર્થીઓને લર્નિંગ એક્સપિરિયન્સ">
-              <img src="assets/images/speaker-600.webp" width="600" height="450" alt="Seminar: giving students a learning experience" loading="lazy" decoding="async">
+              <img src="assets/images/speaker-600.webp" alt="Seminar: giving students a learning experience" decoding="async">
               <span><span class="en">Seminar: giving students a learning experience</span><span class="gu" lang="gu">સેમિનાર: વિદ્યાર્થીઓને લર્નિંગ એક્સપિરિયન્સ</span></span>
             </button>
 
             <button type="button" class="gi tilt" data-cat="teachers" data-full="assets/images/selfie.webp" data-w="640" data-h="480" data-en="Team visit memories" data-gu="ટીમની મુલાકાતની યાદો">
-              <img src="assets/images/selfie-600.webp" width="600" height="450" alt="Team visit memories" loading="lazy" decoding="async">
+              <img src="assets/images/selfie-600.webp" alt="Team visit memories" decoding="async">
               <span><span class="en">Team visit memories</span><span class="gu" lang="gu">ટીમની મુલાકાતની યાદો</span></span>
             </button>
 
             <button type="button" class="gi tilt" data-cat="achievements" data-full="assets/images/award.webp" data-w="1200" data-h="1062" data-en="Parul University award ceremony" data-gu="પારુલ યુનિવર્સિટી એવોર્ડ સમારોહ">
-              <img src="assets/images/award-600.webp" width="600" height="531" alt="Parul University award ceremony" loading="lazy" decoding="async">
+              <img src="assets/images/award-600.webp" alt="Parul University award ceremony" decoding="async">
               <span><span class="en">Parul University award ceremony</span><span class="gu" lang="gu">પારુલ યુનિવર્સિટી એવોર્ડ સમારોહ</span></span>
             </button>
           </div>
@@ -537,13 +539,23 @@
         photosView.hidden = false;
         photosView.removeAttribute('hidden');
         photosView.style.display = 'block';
-        photosView.querySelectorAll('.gg .gi:not([hidden]) img').forEach((img) => {
-          img.loading = 'eager';
-          img.style.display = 'block';
-          img.style.width = '100%';
-          img.style.height = 'auto';
-          img.style.aspectRatio = '4 / 3';
-          img.style.objectFit = 'cover';
+        photosView.querySelectorAll('.gg .gi').forEach((card) => {
+          if (card.hasAttribute('hidden')) {
+            card.style.display = 'none';
+            return;
+          }
+          card.style.display = 'flex';
+          card.style.flexDirection = 'column';
+          card.style.height = 'auto';
+          card.style.opacity = '1';
+          const img = card.querySelector('img');
+          if (img) {
+            img.loading = 'eager';
+            img.style.display = 'block';
+            img.style.width = '100%';
+            img.style.height = '220px';
+            img.style.objectFit = 'cover';
+          }
         });
       }
 
@@ -560,6 +572,7 @@
           const chip = document.querySelector(`.flt .chip[data-f="${cat}"]`);
           if (chip) chip.click();
           requestAnimationFrame(forceShowPhotosView);
+          setTimeout(forceShowPhotosView, 80);
         });
       });
 
