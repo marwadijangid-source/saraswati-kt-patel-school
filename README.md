@@ -17,3 +17,6 @@ Pages → Custom domain → enable Enforce HTTPS. DNS: `A` records 185.199.108.1
 
 ## Must be verified by the school
 Gujarati translations, principal's name spelling, principal / Ramesh Sir text, rules & regulations text (drafted), photo captions, award details, statistics, school-bus facility, WhatsApp-enabled numbers. Lighthouse has not been run yet.
+
+## Developed by Amit Sir (AD Sir)
+— Std. 12 Commerce (G.M.) student passionate about web development and technology. Also associated with VIDYAPRISM.
