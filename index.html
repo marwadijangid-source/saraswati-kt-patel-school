@@ -6,151 +6,278 @@
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="apple-touch-icon" href="assets/icons/icon-192.png"><link rel="manifest" href="manifest.webmanifest"><link rel="preload" as="image" href="assets/images/NEW LOGO.jpg" fetchpriority="high">
 <link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/responsive.css"><link rel="stylesheet" href="css/animations.css">
 <style>
-  .welcome-splash {
+  :root {
+    --wx-bg-deep: #070c1d;
+    --wx-bg-mid: #0D1530;
+    --wx-gold: #f6c445;
+    --wx-gold-soft: rgba(246, 196, 69, 0.22);
+    --wx-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  html.wx-locked,
+  body.wx-locked {
+    overflow: hidden !important;
+  }
+  #main.wx-main-prep {
+    transform: scale(0.985);
+    filter: blur(4px);
+    transition: transform 0.9s var(--wx-ease), filter 0.85s var(--wx-ease);
+  }
+  body.wx-opened #main.wx-main-prep {
+    transform: scale(1);
+    filter: blur(0);
+  }
+  .wx-stage {
     position: fixed;
     inset: 0;
     z-index: 9999;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: grid;
+    place-items: center;
     padding: 24px;
+    perspective: 1200px;
+    overflow: hidden;
+    pointer-events: auto;
+  }
+  .wx-curtain {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 50.5%;
     background:
-      radial-gradient(circle at 50% 22%, rgba(255, 204, 77, 0.16), transparent 52%),
-      linear-gradient(160deg, #090f24 0%, #0D1530 55%, #131f47 100%);
-    color: #ffffff;
-    text-align: center;
-    opacity: 1;
-    visibility: visible;
-    transition: opacity 0.65s ease, visibility 0.65s ease, transform 0.65s ease;
+      radial-gradient(circle at 50% 100%, rgba(246, 196, 69, 0.12), transparent 60%),
+      linear-gradient(180deg, var(--wx-bg-deep) 0%, var(--wx-bg-mid) 100%);
+    transition: transform 0.92s var(--wx-ease);
+    will-change: transform;
   }
-  .welcome-splash.is-hiding {
+  .wx-curtain--top {
+    top: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .wx-curtain--bottom {
+    bottom: 0;
+    background:
+      radial-gradient(circle at 50% 0%, rgba(246, 196, 69, 0.1), transparent 60%),
+      linear-gradient(180deg, var(--wx-bg-mid) 0%, var(--wx-bg-deep) 100%);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .wx-stage.is-leaving .wx-curtain--top {
+    transform: translate3d(0, -102%, 0);
+  }
+  .wx-stage.is-leaving .wx-curtain--bottom {
+    transform: translate3d(0, 102%, 0);
+  }
+  .wx-stage.is-leaving .wx-panel {
     opacity: 0;
-    visibility: hidden;
-    transform: scale(1.03);
+    transform: translate3d(0, -14px, 0) scale(0.96);
+    transition: opacity 0.42s ease, transform 0.55s var(--wx-ease);
+  }
+  .wx-stage.is-done {
+    display: none;
+  }
+  .wx-grid-glow {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(circle at center, black 25%, transparent 78%);
+    -webkit-mask-image: radial-gradient(circle at center, black 25%, transparent 78%);
     pointer-events: none;
+    transition: opacity 0.4s ease;
   }
-  .welcome-card {
+  .wx-stage.is-leaving .wx-grid-glow {
+    opacity: 0;
+  }
+  .wx-panel {
+    --mx: 50%;
+    --my: 50%;
+    --rx: 0deg;
+    --ry: 0deg;
     position: relative;
-    max-width: 540px;
-    width: 100%;
-    padding: 36px 28px;
-    border-radius: 24px;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-    backdrop-filter: blur(12px);
-    animation: welcomePop 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    z-index: 2;
+    width: min(560px, 100%);
+    padding: 38px 32px 32px;
+    border-radius: 26px;
+    text-align: center;
+    color: #fff;
+    background:
+      radial-gradient(420px circle at var(--mx) var(--my), rgba(246, 196, 69, 0.14), transparent 65%),
+      rgba(16, 26, 58, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    box-shadow:
+      0 30px 80px rgba(0, 0, 0, 0.55),
+      inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    transform: rotateX(var(--rx)) rotateY(var(--ry));
+    transform-style: preserve-3d;
+    transition: transform 0.18s ease-out, opacity 0.45s ease;
+    animation: wxCardIn 0.8s var(--wx-ease) both;
   }
-  .welcome-logo-wrap {
-    width: 96px;
-    height: 96px;
+  .wx-emblem-box {
+    position: relative;
+    width: 102px;
+    height: 102px;
     margin: 0 auto 18px;
-    padding: 6px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 204, 77, 0.45);
-    box-shadow: 0 0 32px rgba(255, 204, 77, 0.22);
+    display: grid;
+    place-items: center;
   }
-  .welcome-logo-wrap img {
-    width: 100%;
-    height: 100%;
+  .wx-ring {
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    border: 1.5px solid transparent;
+    border-top-color: var(--wx-gold);
+    border-right-color: rgba(246, 196, 69, 0.35);
+    animation: wxSpin 3.6s linear infinite;
+  }
+  .wx-emblem-box img {
+    width: 92px;
+    height: 92px;
+    border-radius: 50%;
     object-fit: cover;
-    border-radius: 50%;
-    display: block;
+    border: 2px solid rgba(246, 196, 69, 0.45);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
   }
-  .welcome-badge {
-    display: inline-block;
+  .wx-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     padding: 6px 14px;
-    margin-bottom: 12px;
     border-radius: 999px;
-    font-size: 0.8rem;
-    letter-spacing: 0.04em;
-    background: rgba(255, 204, 77, 0.14);
-    color: #ffd56b;
-    border: 1px solid rgba(255, 204, 77, 0.3);
-  }
-  .welcome-title {
-    margin: 0 0 10px;
-    font-size: clamp(1.5rem, 4vw, 2.15rem);
-    line-height: 1.2;
-    color: #ffffff;
-  }
-  .welcome-school {
-    margin: 0 0 10px;
-    font-size: 1rem;
+    font-size: 0.78rem;
     font-weight: 600;
-    color: #ffd56b;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #ffe08a;
+    background: rgba(246, 196, 69, 0.12);
+    border: 1px solid rgba(246, 196, 69, 0.28);
+    margin-bottom: 14px;
   }
-  .welcome-sub {
-    margin: 0 0 24px;
-    font-size: 0.95rem;
-    line-height: 1.6;
-    color: rgba(255, 255, 255, 0.82);
+  .wx-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--wx-gold);
+    box-shadow: 0 0 10px var(--wx-gold);
   }
-  .welcome-actions {
+  .wx-heading {
+    margin: 0 0 8px;
+    font-size: clamp(1.55rem, 4.2vw, 2.25rem);
+    line-height: 1.15;
+    font-weight: 700;
+    color: #fff;
+  }
+  .wx-subbrand {
+    margin: 0 0 12px;
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: #ffd76e;
+  }
+  .wx-copy {
+    margin: 0 auto 24px;
+    max-width: 44ch;
+    font-size: 0.94rem;
+    line-height: 1.62;
+    color: rgba(255, 255, 255, 0.78);
+  }
+  .wx-footer-bar {
     display: flex;
     flex-direction: column;
     align-items: center;
+    gap: 14px;
+  }
+  .wx-cta-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     gap: 12px;
+    flex-wrap: wrap;
   }
-  .welcome-bar {
-    width: 180px;
-    height: 4px;
+  .wx-skip-link {
+    background: none;
+    border: 0;
+    color: rgba(255, 255, 255, 0.62);
+    font-size: 0.82rem;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    padding: 4px 8px;
+  }
+  .wx-skip-link:hover {
+    color: #fff;
+  }
+  .wx-track {
+    width: min(220px, 70%);
+    height: 3px;
     border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
     overflow: hidden;
-    background: rgba(255, 255, 255, 0.14);
   }
-  .welcome-bar > span {
-    display: block;
+  .wx-fill {
     height: 100%;
     width: 100%;
-    background: linear-gradient(90deg, #ffbe2e, #fff0b8);
+    background: linear-gradient(90deg, var(--wx-gold), #fff2c2);
     transform-origin: left center;
-    animation: welcomeProgress 2.4s linear forwards;
+    transform: scaleX(0);
+    transition: transform 2.6s linear;
   }
-  @keyframes welcomePop {
-    from { opacity: 0; transform: translateY(18px) scale(0.96); }
+  .wx-fill.is-running {
+    transform: scaleX(1);
+  }
+  @keyframes wxCardIn {
+    from { opacity: 0; transform: translateY(22px) scale(0.96); }
     to { opacity: 1; transform: translateY(0) scale(1); }
   }
-  @keyframes welcomeProgress {
-    from { transform: scaleX(0); }
-    to { transform: scaleX(1); }
+  @keyframes wxSpin {
+    to { transform: rotate(360deg); }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .welcome-splash, .welcome-card, .welcome-bar > span {
-      animation: none !important;
-      transition: none !important;
-    }
+  @media (hover: none), (prefers-reduced-motion: reduce) {
+    .wx-panel { transform: none !important; }
+    .wx-ring, .wx-fill { transition: none !important; animation: none !important; }
   }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["EducationalOrganization", "School"], "@id": "https://saraswati-ktpatelschool.com/#school", "name": "Saraswati & K.T. Patel School", "url": "https://saraswati-ktpatelschool.com/", "inLanguage": ["en", "gu"], "logo": "https://saraswati-ktpatelschool.com/assets/images/NEW LOGO.jpg", "image": "https://saraswati-ktpatelschool.com/assets/images/building.webp", "telephone": ["+916359343434", "+916359818181"], "email": ["saraswatividhyalaya2412@gmail.com", "ktpatelengmedschool2012@gmail.com"], "address": {"@type": "PostalAddress", "streetAddress": "10, Ranchhodray Nagar, Near Uma Tenament, Near Talav, Jagatpur Road, Chandlodiya", "addressLocality": "Ahmedabad", "addressRegion": "Gujarat", "postalCode": "382481", "addressCountry": "IN"}, "sameAs": ["https://www.facebook.com/SaraswatiKtpatelschool", "https://www.instagram.com/saraswati_ktpatelschool/", "https://www.youtube.com/c/KTPATELENGLISHSCHOOL"]}, {"@type": "WebSite", "@id": "https://saraswati-ktpatelschool.com/#website", "url": "https://saraswati-ktpatelschool.com/", "name": "Saraswati & K.T. Patel School", "inLanguage": ["en", "gu"]}]}</script></head><body>
-<div class="welcome-splash" id="welcomeSplash" role="dialog" aria-modal="true" aria-labelledby="welcomeHeading">
-  <div class="welcome-card">
-    <div class="welcome-logo-wrap">
-      <img src="assets/images/NEW LOGO.jpg" width="96" height="96" alt="Saraswati &amp; K.T. Patel School logo">
+<div class="wx-stage" id="wxStage" role="dialog" aria-modal="true" aria-labelledby="wxTitle">
+  <div class="wx-curtain wx-curtain--top" aria-hidden="true"></div>
+  <div class="wx-curtain wx-curtain--bottom" aria-hidden="true"></div>
+  <div class="wx-grid-glow" aria-hidden="true"></div>
+  <div class="wx-panel" id="wxPanel">
+    <div class="wx-emblem-box">
+      <div class="wx-ring" aria-hidden="true"></div>
+      <img src="assets/images/NEW LOGO.jpg" width="92" height="92" alt="Saraswati &amp; K.T. Patel School logo">
     </div>
-    <div class="welcome-badge">
-      <span class="en">30 Years of Quality Education</span>
-      <span class="gu" lang="gu">૩૦ વર્ષની ગુણવત્તાસભર સેવા</span>
+    <div class="wx-kicker">
+      <span class="wx-dot" aria-hidden="true"></span>
+      <span class="en">Est. 30 Years · Chandlodiya, Ahmedabad</span>
+      <span class="gu" lang="gu">૩૦ વર્ષની સેવા · ચાંદલોડિયા, અમદાવાદ</span>
     </div>
-    <h2 class="welcome-title" id="welcomeHeading">
-      <span class="en">Welcome to Our Website!</span>
-      <span class="gu" lang="gu">અમારી વેબસાઇટમાં આપનું સ્વાગત છે!</span>
+    <h2 class="wx-heading" id="wxTitle">
+      <span class="en">Welcome to Our Website</span>
+      <span class="gu" lang="gu">અમારી વેબસાઇટમાં આપનું સ્વાગત છે</span>
     </h2>
-    <p class="welcome-school">
-      <span class="en">Saraswati &amp; K.T. Patel School · Chandlodiya, Ahmedabad</span>
-      <span class="gu" lang="gu">સરસ્વતી વિદ્યાલય &amp; કે.ટી. પટેલ સ્કૂલ · ચાંદલોડિયા, અમદાવાદ</span>
+    <p class="wx-subbrand">
+      <span class="en">Saraswati &amp; K.T. Patel School</span>
+      <span class="gu" lang="gu">સરસ્વતી વિદ્યાલય &amp; કે.ટી. પટેલ સ્કૂલ</span>
     </p>
-    <p class="welcome-sub">
-      <span class="en">Building Knowledge. Inspiring Futures. Nursery to Std 12 Commerce (English &amp; Gujarati Medium).</span>
-      <span class="gu" lang="gu">જ્ઞાનનું નિર્માણ. ભવિષ્યને પ્રેરણા. નર્સરી થી ધોરણ ૧૨ કોમર્સ (અંગ્રેજી અને ગુજરાતી માધ્યમ).</span>
+    <p class="wx-copy">
+      <span class="en">Holistic learning from Nursery to Std 12 Commerce in English &amp; Gujarati Medium.</span>
+      <span class="gu" lang="gu">નર્સરી થી ધોરણ ૧૨ કોમર્સ સુધી અંગ્રેજી અને ગુજરાતી માધ્યમમાં સર્વાંગી શિક્ષણ.</span>
     </p>
-    <div class="welcome-actions">
-      <button type="button" class="btn" id="enterSiteBtn">
-        <span class="en">Enter Website</span>
-        <span class="gu" lang="gu">વેબસાઇટ ખોલો</span>
-      </button>
-      <div class="welcome-bar" aria-hidden="true"><span></span></div>
+    <div class="wx-footer-bar">
+      <div class="wx-cta-row">
+        <button type="button" class="btn" id="wxEnterBtn">
+          <span class="en">Explore Campus</span>
+          <span class="gu" lang="gu">વેબસાઇટ ખોલો</span>
+        </button>
+        <button type="button" class="wx-skip-link" id="wxSkipBtn">
+          <span class="en">Skip intro</span>
+          <span class="gu" lang="gu">છોડો</span>
+        </button>
+      </div>
+      <div class="wx-track" aria-hidden="true">
+        <div class="wx-fill" id="wxFill"></div>
+      </div>
     </div>
   </div>
 </div>
@@ -175,33 +302,149 @@
 <a class="wfab" href="https://wa.me/916359343434?text=Hello%2C%20I%20would%20like%20to%20know%20more%20about%20Saraswati%20%26%20K.T.%20Patel%20School." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp (opens in a new tab)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.6-4.7A8.5 8.5 0 1 1 8 19.5L3 21z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2z"/></svg></a><button class="top" id="top" aria-label="Back to top" hidden>↑</button>
 <script src="js/main.js" defer></script><script src="js/navigation.js" defer></script>
 <script>
-(function(){
-  var splash = document.getElementById('welcomeSplash');
-  var enterBtn = document.getElementById('enterSiteBtn');
-  var dismissed = false;
+(function() {
+  var FORCE_SHOW_EVERY_LOAD = true; // Testing ke liye true; live me session-based rakhna ho toh false kar dein
+  var AUTO_DISMISS_MS = 2600;
+  var STORAGE_KEY = 'sktp_welcome_seen_v1';
+
+  var stage = document.getElementById('wxStage');
+  var panel = document.getElementById('wxPanel');
+  var fill = document.getElementById('wxFill');
+  var enterBtn = document.getElementById('wxEnterBtn');
+  var skipBtn = document.getElementById('wxSkipBtn');
+  var mainEl = document.getElementById('main');
+
+  if (!stage) return;
+
+  var alreadySeen = false;
+  try {
+    alreadySeen = !FORCE_SHOW_EVERY_LOAD && sessionStorage.getItem(STORAGE_KEY) === '1';
+  } catch (err) {}
+
+  var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (alreadySeen) {
+    stage.classList.add('is-done');
+    return;
+  }
+
+  var isClosing = false;
   var autoTimer = null;
+  var cleanupTimer = null;
+  var rafId = null;
 
-  function hideSplash() {
-    if (dismissed || !splash) return;
-    dismissed = true;
-    if (autoTimer) clearTimeout(autoTimer);
-    splash.classList.add('is-hiding');
-    document.body.style.overflow = '';
-    setTimeout(function() {
-      if (splash && splash.parentNode) {
-        splash.parentNode.removeChild(splash);
-      }
-    }, 700);
+  document.documentElement.classList.add('wx-locked');
+  document.body.classList.add('wx-locked');
+  if (mainEl) mainEl.classList.add('wx-main-prep');
+
+  requestAnimationFrame(function() {
+    requestAnimationFrame(function() {
+      if (fill) fill.classList.add('is-running');
+    });
+  });
+
+  function unlockPage() {
+    document.documentElement.classList.remove('wx-locked');
+    document.body.classList.remove('wx-locked');
+    document.body.classList.add('wx-opened');
+    if (mainEl) mainEl.classList.remove('wx-main-prep');
   }
 
-  if (splash) {
-    document.body.style.overflow = 'hidden';
-    autoTimer = setTimeout(hideSplash, 2400);
+  function finishWelcome() {
+    if (isClosing) return;
+    isClosing = true;
+
+    if (autoTimer) {
+      clearTimeout(autoTimer);
+      autoTimer = null;
+    }
+    if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+    try {
+      sessionStorage.setItem(STORAGE_KEY, '1');
+    } catch (err) {}
+
+    window.removeEventListener('keydown', onKeyDown);
+    window.removeEventListener('wheel', onIntentDismiss);
+
+    if (prefersReduced) {
+      unlockPage();
+      stage.classList.add('is-done');
+      return;
+    }
+
+    stage.classList.add('is-leaving');
+    // Curtain open hone ke beech me hi page unlock taaki split reveal smooth lage
+    setTimeout(unlockPage, 220);
+
+    cleanupTimer = setTimeout(function() {
+      stage.classList.add('is-done');
+    }, 960);
   }
 
-  if (enterBtn) {
-    enterBtn.addEventListener('click', hideSplash);
+  function onKeyDown(e) {
+    if (e.key === 'Escape' || e.key === 'Enter') {
+      e.preventDefault();
+      finishWelcome();
+    }
   }
+
+  function onIntentDismiss(e) {
+    if (Math.abs(e.deltaY || 0) > 24) {
+      finishWelcome();
+    }
+  }
+
+  // Interactive 3D tilt + spotlight (requestAnimationFrame throttled)
+  var canTilt = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches && !prefersReduced;
+  var targetRx = 0, targetRy = 0, targetMx = 50, targetMy = 50;
+  var curRx = 0, curRy = 0, curMx = 50, curMy = 50;
+
+  function updateTiltFrame() {
+    if (isClosing || !panel) return;
+    curRx += (targetRx - curRx) * 0.14;
+    curRy += (targetRy - curRy) * 0.14;
+    curMx += (targetMx - curMx) * 0.16;
+    curMy += (targetMy - curMy) * 0.16;
+
+    panel.style.setProperty('--rx', curRx.toFixed(2) + 'deg');
+    panel.style.setProperty('--ry', curRy.toFixed(2) + 'deg');
+    panel.style.setProperty('--mx', curMx.toFixed(1) + '%');
+    panel.style.setProperty('--my', curMy.toFixed(1) + '%');
+
+    rafId = requestAnimationFrame(updateTiltFrame);
+  }
+
+  if (canTilt && panel) {
+    stage.addEventListener('pointermove', function(e) {
+      if (isClosing) return;
+      var rect = panel.getBoundingClientRect();
+      var relX = (e.clientX - rect.left) / Math.max(rect.width, 1);
+      var relY = (e.clientY - rect.top) / Math.max(rect.height, 1);
+      targetMx = Math.max(0, Math.min(100, relX * 100));
+      targetMy = Math.max(0, Math.min(100, relY * 100));
+      targetRy = ((relX - 0.5) * 8);
+      targetRx = -((relY - 0.5) * 7);
+    }, { passive: true });
+
+    stage.addEventListener('pointerleave', function() {
+      targetRx = 0;
+      targetRy = 0;
+      targetMx = 50;
+      targetMy = 50;
+    });
+
+    rafId = requestAnimationFrame(updateTiltFrame);
+  }
+
+  if (enterBtn) enterBtn.addEventListener('click', finishWelcome);
+  if (skipBtn) skipBtn.addEventListener('click', finishWelcome);
+  window.addEventListener('keydown', onKeyDown);
+  window.addEventListener('wheel', onIntentDismiss, { passive: true });
+
+  autoTimer = setTimeout(finishWelcome, AUTO_DISMISS_MS);
 })();
 </script>
 <script>
