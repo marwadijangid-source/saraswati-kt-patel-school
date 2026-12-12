@@ -5,7 +5,155 @@
 <meta property="og:type" content="website"><meta property="og:site_name" content="Saraswati &amp; K.T. Patel School"><meta property="og:title" content="Saraswati & K.T. Patel School, Chandlodiya Ahmedabad | English & Gujarati Medium"><meta property="og:description" content="Saraswati & K.T. Patel School, Chandlodiya, Ahmedabad: Nursery to Std 12 Commerce in English and Gujarati medium. Explore the school and enquire for admission."><meta property="og:url" content="https://saraswati-ktpatelschool.com/"><meta property="og:image" content="https://saraswati-ktpatelschool.com/assets/images/NEW%20LOGO.jpg"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Saraswati & K.T. Patel School, Chandlodiya Ahmedabad | English & Gujarati Medium"><meta name="twitter:description" content="Saraswati & K.T. Patel School, Chandlodiya, Ahmedabad: Nursery to Std 12 Commerce in English and Gujarati medium. Explore the school and enquire for admission.">
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="apple-touch-icon" href="assets/icons/icon-192.png"><link rel="manifest" href="manifest.webmanifest"><link rel="preload" as="image" href="assets/images/NEW LOGO.jpg" fetchpriority="high">
 <link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/responsive.css"><link rel="stylesheet" href="css/animations.css">
+<style>
+  .welcome-splash {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background:
+      radial-gradient(circle at 50% 22%, rgba(255, 204, 77, 0.16), transparent 52%),
+      linear-gradient(160deg, #090f24 0%, #0D1530 55%, #131f47 100%);
+    color: #ffffff;
+    text-align: center;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.65s ease, visibility 0.65s ease, transform 0.65s ease;
+  }
+  .welcome-splash.is-hiding {
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(1.03);
+    pointer-events: none;
+  }
+  .welcome-card {
+    position: relative;
+    max-width: 540px;
+    width: 100%;
+    padding: 36px 28px;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(12px);
+    animation: welcomePop 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .welcome-logo-wrap {
+    width: 96px;
+    height: 96px;
+    margin: 0 auto 18px;
+    padding: 6px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 204, 77, 0.45);
+    box-shadow: 0 0 32px rgba(255, 204, 77, 0.22);
+  }
+  .welcome-logo-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+  }
+  .welcome-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    margin-bottom: 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+    background: rgba(255, 204, 77, 0.14);
+    color: #ffd56b;
+    border: 1px solid rgba(255, 204, 77, 0.3);
+  }
+  .welcome-title {
+    margin: 0 0 10px;
+    font-size: clamp(1.5rem, 4vw, 2.15rem);
+    line-height: 1.2;
+    color: #ffffff;
+  }
+  .welcome-school {
+    margin: 0 0 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #ffd56b;
+  }
+  .welcome-sub {
+    margin: 0 0 24px;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.82);
+  }
+  .welcome-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  .welcome-bar {
+    width: 180px;
+    height: 4px;
+    border-radius: 999px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.14);
+  }
+  .welcome-bar > span {
+    display: block;
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, #ffbe2e, #fff0b8);
+    transform-origin: left center;
+    animation: welcomeProgress 2.4s linear forwards;
+  }
+  @keyframes welcomePop {
+    from { opacity: 0; transform: translateY(18px) scale(0.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes welcomeProgress {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .welcome-splash, .welcome-card, .welcome-bar > span {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["EducationalOrganization", "School"], "@id": "https://saraswati-ktpatelschool.com/#school", "name": "Saraswati & K.T. Patel School", "url": "https://saraswati-ktpatelschool.com/", "inLanguage": ["en", "gu"], "logo": "https://saraswati-ktpatelschool.com/assets/images/NEW LOGO.jpg", "image": "https://saraswati-ktpatelschool.com/assets/images/building.webp", "telephone": ["+916359343434", "+916359818181"], "email": ["saraswatividhyalaya2412@gmail.com", "ktpatelengmedschool2012@gmail.com"], "address": {"@type": "PostalAddress", "streetAddress": "10, Ranchhodray Nagar, Near Uma Tenament, Near Talav, Jagatpur Road, Chandlodiya", "addressLocality": "Ahmedabad", "addressRegion": "Gujarat", "postalCode": "382481", "addressCountry": "IN"}, "sameAs": ["https://www.facebook.com/SaraswatiKtpatelschool", "https://www.instagram.com/saraswati_ktpatelschool/", "https://www.youtube.com/c/KTPATELENGLISHSCHOOL"]}, {"@type": "WebSite", "@id": "https://saraswati-ktpatelschool.com/#website", "url": "https://saraswati-ktpatelschool.com/", "name": "Saraswati & K.T. Patel School", "inLanguage": ["en", "gu"]}]}</script></head><body>
+<div class="welcome-splash" id="welcomeSplash" role="dialog" aria-modal="true" aria-labelledby="welcomeHeading">
+  <div class="welcome-card">
+    <div class="welcome-logo-wrap">
+      <img src="assets/images/NEW LOGO.jpg" width="96" height="96" alt="Saraswati &amp; K.T. Patel School logo">
+    </div>
+    <div class="welcome-badge">
+      <span class="en">30 Years of Quality Education</span>
+      <span class="gu" lang="gu">૩૦ વર્ષની ગુણવત્તાસભર સેવા</span>
+    </div>
+    <h2 class="welcome-title" id="welcomeHeading">
+      <span class="en">Welcome to Our Website!</span>
+      <span class="gu" lang="gu">અમારી વેબસાઇટમાં આપનું સ્વાગત છે!</span>
+    </h2>
+    <p class="welcome-school">
+      <span class="en">Saraswati &amp; K.T. Patel School · Chandlodiya, Ahmedabad</span>
+      <span class="gu" lang="gu">સરસ્વતી વિદ્યાલય &amp; કે.ટી. પટેલ સ્કૂલ · ચાંદલોડિયા, અમદાવાદ</span>
+    </p>
+    <p class="welcome-sub">
+      <span class="en">Building Knowledge. Inspiring Futures. Nursery to Std 12 Commerce (English &amp; Gujarati Medium).</span>
+      <span class="gu" lang="gu">જ્ઞાનનું નિર્માણ. ભવિષ્યને પ્રેરણા. નર્સરી થી ધોરણ ૧૨ કોમર્સ (અંગ્રેજી અને ગુજરાતી માધ્યમ).</span>
+    </p>
+    <div class="welcome-actions">
+      <button type="button" class="btn" id="enterSiteBtn">
+        <span class="en">Enter Website</span>
+        <span class="gu" lang="gu">વેબસાઇટ ખોલો</span>
+      </button>
+      <div class="welcome-bar" aria-hidden="true"><span></span></div>
+    </div>
+  </div>
+</div>
 <a class="skip" href="#main">Skip to content</a><div class="prog" id="prog"></div>
 <div class="ann" id="ann" hidden><p id="annt"></p></div>
 <div class="hd"><div class="wrap hdi"><a class="brand" href="index.html"><img src="assets/images/NEW LOGO.jpg" width="52" height="52" alt="Saraswati &amp; K.T. Patel School logo"><span>Saraswati &amp; K.T. Patel School<small><span class="en">Chandlodiya, Ahmedabad</span><span class="gu" lang="gu">ચાંદલોડિયા, અમદાવાદ</span></small></span></a>
@@ -26,6 +174,36 @@
 <footer class="ft"><div class="wrap"><div class="fg"><div><a class="brand" href="index.html"><img src="assets/images/NEW LOGO.jpg" width="52" height="52" alt="" loading="lazy"><span>Saraswati &amp; K.T. Patel School</span></a><p><span class="en">Nursery to Standard 12 (Commerce) · English &amp; Gujarati medium</span><span class="gu" lang="gu">નર્સરીથી ધોરણ ૧૨ (કોમર્સ) · અંગ્રેજી અને ગુજરાતી માધ્યમ</span></p><div class="socs"><a class="soc" href="https://www.facebook.com/SaraswatiKtpatelschool" target="_blank" rel="noopener noreferrer" aria-label="Facebook (opens in a new tab)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 8h3V4.5h-3A4.5 4.5 0 0 0 9.5 9v2H7v3.5h2.5V21H13v-6.5h3l.5-3.5H13V9.5c0-.8.4-1.5 1-1.5z"/></svg></a><a class="soc" href="https://www.instagram.com/saraswati_ktpatelschool/" target="_blank" rel="noopener noreferrer" aria-label="Instagram (opens in a new tab)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6"/></svg></a><a class="soc" href="https://www.youtube.com/c/KTPATELENGLISHSCHOOL" target="_blank" rel="noopener noreferrer" aria-label="YouTube (opens in a new tab)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.5v5l4.5-2.5z"/></svg></a></div></div><div><h3><span class="en">Saraswati Vidhyalaya</span><span class="gu" lang="gu">સરસ્વતી વિદ્યાલય</span></h3><p><span class="en">10, Ranchhodray Nagar, Near Uma Tenament, Near Talav, Jagatpur Road, Chandlodiya, Ahmedabad – 382481, Gujarat, India</span><span class="gu" lang="gu">૧૦, રણછોડરાય નગર, ઉમા ટેનામેન્ટ પાસે, તળાવ પાસે, જગતપુર રોડ, ચાંદલોડિયા, અમદાવાદ – ૩૮૨૪૮૧, ગુજરાત, ભારત</span></p><p><a href="tel:+916359343434">+91 63593 43434</a><br><a href="mailto:saraswatividhyalaya2412@gmail.com">saraswatividhyalaya2412@gmail.com</a></p><p><span class="en">Emergency</span><span class="gu" lang="gu">કટોકટી</span>: <a href="tel:+919924262598">+91 99242 62598</a></p></div><div><h3><span class="en">K.T. Patel School</span><span class="gu" lang="gu">કે.ટી. પટેલ સ્કૂલ</span></h3><p><span class="en">10, Ranchhodray Nagar, Near Uma Tenament, Near Talav, Jagatpur Road, Chandlodiya, Ahmedabad – 382481, Gujarat, India</span><span class="gu" lang="gu">૧૦, રણછોડરાય નગર, ઉમા ટેનામેન્ટ પાસે, તળાવ પાસે, જગતપુર રોડ, ચાંદલોડિયા, અમદાવાદ – ૩૮૨૪૮૧, ગુજરાત, ભારત</span></p><p><a href="tel:+916359818181">+91 63598 18181</a><br><a href="mailto:ktpatelengmedschool2012@gmail.com">ktpatelengmedschool2012@gmail.com</a></p><p><span class="en">Emergency</span><span class="gu" lang="gu">કટોકટી</span>: <a href="tel:+919924262598">+91 99242 62598</a></p></div><div><h3><span class="en">Quick links</span><span class="gu" lang="gu">ઝડપી લિંક્સ</span></h3><ul class="pl"><li><a href="about.html"><span class="en">About Us</span><span class="gu" lang="gu">અમારા વિશે</span></a></li><li><a href="academics.html"><span class="en">Academics</span><span class="gu" lang="gu">અભ્યાસ</span></a></li><li><a href="admissions.html"><span class="en">Admissions</span><span class="gu" lang="gu">પ્રવેશ</span></a></li><li><a href="gallery.html"><span class="en">Gallery</span><span class="gu" lang="gu">ગેલેરી</span></a></li><li><a href="affiliation.html"><span class="en">Affiliation</span><span class="gu" lang="gu">માન્યતા પત્રો</span></a></li><li><a href="contact.html"><span class="en">Contact Us</span><span class="gu" lang="gu">સંપર્ક</span></a></li><li><a href="rules.html"><span class="en">Rules & Regulations</span><span class="gu" lang="gu">નિયમો</span></a></li></ul></div></div><p class="cp">© <span id="yr">2026 - 27</span> Saraswati &amp; K.T. Patel School. <span class="en">All rights reserved.</span><span class="gu" lang="gu">સર્વ હક્ક સુરક્ષિત.</span><br>Created by Amitbhai D. suthar ( STD 12 com. G.M )</p></div></footer>
 <a class="wfab" href="https://wa.me/916359343434?text=Hello%2C%20I%20would%20like%20to%20know%20more%20about%20Saraswati%20%26%20K.T.%20Patel%20School." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp (opens in a new tab)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.6-4.7A8.5 8.5 0 1 1 8 19.5L3 21z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2z"/></svg></a><button class="top" id="top" aria-label="Back to top" hidden>↑</button>
 <script src="js/main.js" defer></script><script src="js/navigation.js" defer></script>
+<script>
+(function(){
+  var splash = document.getElementById('welcomeSplash');
+  var enterBtn = document.getElementById('enterSiteBtn');
+  var dismissed = false;
+  var autoTimer = null;
+
+  function hideSplash() {
+    if (dismissed || !splash) return;
+    dismissed = true;
+    if (autoTimer) clearTimeout(autoTimer);
+    splash.classList.add('is-hiding');
+    document.body.style.overflow = '';
+    setTimeout(function() {
+      if (splash && splash.parentNode) {
+        splash.parentNode.removeChild(splash);
+      }
+    }, 700);
+  }
+
+  if (splash) {
+    document.body.style.overflow = 'hidden';
+    autoTimer = setTimeout(hideSplash, 2400);
+  }
+
+  if (enterBtn) {
+    enterBtn.addEventListener('click', hideSplash);
+  }
+})();
+</script>
 <script>
 (function(){
   var dd = document.getElementById('schoolDropdown');
