@@ -1,0 +1,20 @@
+{
+ "name": "Saraswati & K.T. Patel School",
+ "short_name": "Saraswati KT Patel",
+ "start_url": "./index.html",
+ "display": "standalone",
+ "background_color": "#F8F6F0",
+ "theme_color": "#0D1530",
+ "icons": [
+  {
+   "src": "assets/icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "assets/icons/icon-464.png",
+   "sizes": "464x464",
+   "type": "image/png"
+  }
+ ]
+}

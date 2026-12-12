@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <script>try{if(localStorage.getItem('lang')==='gu')document.documentElement.lang='gu'}catch(e){}</script>
+  <title>School Gallery | Saraswati & K.T. Patel School</title>
+  <meta name="description" content="Photo gallery of Saraswati & K.T. Patel School, Chandlodiya, Ahmedabad: school building, events, activities, teachers and achievements.">
+  <link rel="canonical" href="https://saraswati-ktpatelschool.com/gallery.html">
+  <meta name="theme-color" content="#0D1530">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Saraswati &amp; K.T. Patel School">
+  <meta property="og:title" content="School Gallery | Saraswati & K.T. Patel School">
+  <meta property="og:description" content="Photo gallery of Saraswati & K.T. Patel School, Chandlodiya, Ahmedabad: school building, events, activities, teachers and achievements.">
+  <meta property="og:url" content="https://saraswati-ktpatelschool.com/gallery.html">
+  <meta property="og:image" content="https://saraswati-ktpatelschool.com/assets/images/NEW LOGO.jpg">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="School Gallery | Saraswati & K.T. Patel School">
+  <meta name="twitter:description" content="Photo gallery of Saraswati & K.T. Patel School, Chandlodiya, Ahmedabad: school building, events, activities, teachers and achievements.">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/animations.css">
+
+  <style>
+    /* Album-wise Layout Styling */
+    .album-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+      margin-top: 20px;
+    }
+    .album-card {
+      background: #ffffff;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(13, 21, 48, 0.08);
+      border: 1px solid rgba(13, 21, 48, 0.08);
+      cursor: pointer;
+      text-align: left;
+      padding: 0;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .album-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 28px rgba(13, 21, 48, 0.14);
+    }
+    .album-cover {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: #f1f3f8;
+    }
+    .album-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    .album-card:hover .album-cover img {
+      transform: scale(1.05);
+    }
+    .album-badge {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(13, 21, 48, 0.85);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 20px;
+      backdrop-filter: blur(4px);
+    }
+    .album-info {
+      padding: 16px 18px;
+    }
+    .album-info h3 {
+      margin: 0 0 4px;
+      font-size: 1.12rem;
+      color: #0D1530;
+    }
+    .album-info p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: #555e75;
+    }
+    .album-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(13, 21, 48, 0.1);
+    }
+    .back-albums-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #0D1530;
+      color: #fff;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+    .back-albums-btn:hover {
+      background: #1c2b5e;
+    }
+    .active-album-title {
+      margin: 0;
+      font-size: 1.35rem;
+      color: #0D1530;
+    }
+    .dd > ul,
+    .dd:hover > ul {
+      display: none !important;
+      opacity: 0 !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+    .dd.is-open > ul,
+    .dd.is-open:hover > ul {
+      display: block !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+      pointer-events: auto !important;
+    }
+  </style>
+
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["EducationalOrganization", "School"], "@id": "https://saraswati-ktpatelschool.com/#school", "name": "Saraswati & K.T. Patel School", "url": "https://saraswati-ktpatelschool.com/", "inLanguage": ["en", "gu"], "logo": "https://saraswati-ktpatelschool.com/assets/images/NEW LOGO.jpg", "image": "https://saraswati-ktpatelschool.com/assets/images/building.webp", "telephone": ["+916359343434", "+916359818181"], "email": ["saraswatividhyalaya2412@gmail.com", "ktpatelengmedschool2012@gmail.com"], "address": {"@type": "PostalAddress", "streetAddress": "10, Ranchhodray Nagar, Near Uma Tenament, Near Talav, Jagatpur Road, Chandlodiya", "addressLocality": "Ahmedabad", "addressRegion": "Gujarat", "postalCode": "382481", "addressCountry": "IN"}, "sameAs": ["https://www.facebook.com/SaraswatiKtpatelschool", "https://www.instagram.com/saraswati_ktpatelschool/", "https://www.youtube.com/c/KTPATELENGLISHSCHOOL"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://saraswati-ktpatelschool.com/"}, {"@type": "ListItem", "position": 2, "name": "School Gallery", "item": "https://saraswati-ktpatelschool.com/gallery.html"}]}]}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="prog" id="prog"></div>
+  <div class="ann" id="ann" hidden><p id="annt"></p></div>
+
+  <div class="hd">
+    <div class="wrap hdi">
+      <a class="brand" href="index.html">
+        <img src="assets/images/NEW LOGO.jpg" width="52" height="52" alt="Saraswati &amp; K.T. Patel School logo">
+        <span>Saraswati &amp; K.T. Patel School<small><span class="en">Chandlodiya, Ahmedabad</span><span class="gu" lang="gu">ચાંદલોડિયા, અમદાવાદ</span></small></span>
+      </a>
+      <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span><span></span><span></span></button>
+      <nav id="menu" aria-label="Main">
+        <ul>
+          <li><a href="index.html"><span class="en">Home</span><span class="gu" lang="gu">હોમ</span></a></li>
+          <li class="dd">
+            <button type="button" aria-expanded="false" aria-haspopup="true"><span class="en">School</span><span class="gu" lang="gu">શાળા</span> ▾</button>
+            <ul>
+              <li><a href="about.html"><span class="en">About Us</span><span class="gu" lang="gu">અમારા વિશે</span></a></li>
+              <li><a href="principal.html"><span class="en">Principal’s Message</span><span class="gu" lang="gu">આચાર્યશ્રીનો સંદેશ</span></a></li>
+              <li><a href="inspiration.html"><span class="en">Inspiration & Legacy</span><span class="gu" lang="gu">પ્રેરણા અને વારસો</span></a></li>
+              <li><a href="vision-mission.html"><span class="en">Vision & Mission</span><span class="gu" lang="gu">વિઝન અને મિશન</span></a></li>
+              <li><a href="achievements.html"><span class="en">Awards & Achievements</span><span class="gu" lang="gu">પુરસ્કારો અને સિદ્ધિઓ</span></a></li>
+              <li><a href="rules.html"><span class="en">Rules & Regulations</span><span class="gu" lang="gu">નિયમો અને વિનિયમો</span></a></li>
+            </ul>
+          </li>
+          <li><a href="academics.html"><span class="en">Academics</span><span class="gu" lang="gu">અભ્યાસ</span></a></li>
+          <li><a href="facilities.html"><span class="en">Facilities</span><span class="gu" lang="gu">સુવિધાઓ</span></a></li>
+          <li><a href="admissions.html"><span class="en">Admissions</span><span class="gu" lang="gu">પ્રવેશ</span></a></li>
+          <li><a href="gallery.html" aria-current="page"><span class="en">Gallery</span><span class="gu" lang="gu">ગેલેરી</span></a></li>
+          <li><a href="contact.html"><span class="en">Contact</span><span class="gu" lang="gu">સંપર્ક</span></a></li>
+        </ul>
+        <button type="button" class="lang" id="lang" aria-label="Change language">ગુજરાતી</button>
+        <a class="btn" href="admissions.html"><span class="en">Enquire Now</span><span class="gu" lang="gu">પ્રવેશ પૂછપરછ</span></a>
+      </nav>
+    </div>
+  </div>
+
+  <main id="main">
+    <header class="ph">
+      <div class="wrap">
+        <nav class="bc" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="index.html"><span class="en">Home</span><span class="gu" lang="gu">હોમ</span></a></li>
+            <li aria-current="page"><span class="en">School Gallery</span><span class="gu" lang="gu">શાળા ગેલેરી</span></li>
+          </ol>
+        </nav>
+        <span class="kick"><span class="en">Gallery</span><span class="gu" lang="gu">ગેલેરી</span></span>
+        <h1><span class="en">School Photo Albums</span><span class="gu" lang="gu">શાળા ફોટો આલ્બમ્સ</span></h1>
+        <p class="lead"><span class="en">Explore real moments organized by albums.</span><span class="gu" lang="gu">આલ્બમ મુજબ ગોઠવાયેલી અમારી શાળાની સાચી પળો.</span></p>
+      </div>
+    </header>
+
+    <section>
+      <div class="wrap">
+        <!-- ALBUM COVERS VIEW (Default) -->
+        <div id="albumsView" class="album-grid">
+          <button type="button" class="album-card" data-open-album="building">
+            <div class="album-cover">
+              <img src="assets/images/building-600.webp" alt="School Campus & Building" loading="lazy">
+              <span class="album-badge">1 Photo</span>
+            </div>
+            <div class="album-info">
+              <h3><span class="en">School Building & Campus</span><span class="gu" lang="gu">શાળા ઇમારત અને કેમ્પસ</span></h3>
+              <p><span class="en">Our campus infrastructure</span><span class="gu" lang="gu">અમારી શાળાનું પરિસર</span></p>
+            </div>
+          </button>
+
+          <button type="button" class="album-card" data-open-album="events">
+            <div class="album-cover">
+              <img src="assets/images/seminar-600.webp" alt="School Events & Seminars" loading="lazy">
+              <span class="album-badge">2 Photos</span>
+            </div>
+            <div class="album-info">
+              <h3><span class="en">School Events & Seminars</span><span class="gu" lang="gu">શાળાના કાર્યક્રમો અને સેમિનાર</span></h3>
+              <p><span class="en">Seminars & learning sessions</span><span class="gu" lang="gu">સેમિનાર અને શૈક્ષણિક કાર્યક્રમો</span></p>
+            </div>
+          </button>
+
+          <button type="button" class="album-card" data-open-album="activities">
+            <div class="album-cover">
+              <img src="assets/images/kite-600.webp" alt="Student Activities & Visits" loading="lazy">
+              <span class="album-badge">4 Photos</span>
+            </div>
+            <div class="album-info">
+              <h3><span class="en">Student Activities & Visits</span><span class="gu" lang="gu">વિદ્યાર્થી પ્રવૃત્તિઓ અને મુલાકાત</span></h3>
+              <p><span class="en">Creative activities & educational visits</span><span class="gu" lang="gu">સર્જનાત્મક પ્રવૃત્તિઓ અને શૈક્ષણિક મુલાકાત</span></p>
+            </div>
+          </button>
+
+          <button type="button" class="album-card" data-open-album="celebrations">
+            <div class="album-cover">
+              <img src="assets/images/diwali-600.webp" alt="Festivals & Celebrations" loading="lazy">
+              <span class="album-badge">1 Photo</span>
+            </div>
+            <div class="album-info">
+              <h3><span class="en">Festivals & Celebrations</span><span class="gu" lang="gu">તહેવારો અને ઉજવણી</span></h3>
+              <p><span class="en">Diwali celebration at school</span><span class="gu" lang="gu">દિવાળીની ઉજવણી</span></p>
+            </div>
+          </button>
+
+          <button type="button" class="album-card" data-open-album="teachers">
+            <div class="album-cover">
+              <img src="assets/images/teachers-600.webp" alt="Teachers & Faculty" loading="lazy">
+              <span class="album-badge">3 Photos</span>
+            </div>
+            <div class="album-info">
+              <h3><span class="en">Teachers & Faculty</span><span class="gu" lang="gu">શિક્ષકગણ</span></h3>
+              <p><span class="en">Our dedicated educators & team visits</span><span class="gu" lang="gu">અમારા સમર્પિત શિક્ષકો અને ટીમ</span></p>
+            </div>
+          </button>
+
+          <button type="button" class="album-card" data-open-album="achievements">
+            <div class="album-cover">
+              <img src="assets/images/award-600.webp" alt="Awards & Achievements" loading="lazy">
+              <span class="album-badge">1 Photo</span>
+            </div>
+            <div class="album-info">
+              <h3><span class="en">Awards & Achievements</span><span class="gu" lang="gu">પુરસ્કારો અને સિદ્ધિઓ</span></h3>
+              <p><span class="en">Honours and recognition ceremonies</span><span class="gu" lang="gu">સન્માન અને એવોર્ડ સમારોહ</span></p>
+            </div>
+          </button>
+
+          <button type="button" class="album-card" data-open-album="classrooms">
+            <div class="album-cover">
+              <img src="assets/images/recess-600.webp" alt="Classrooms & Campus Life" loading="lazy">
+              <span class="album-badge">1 Photo</span>
+            </div>
+            <div class="album-info">
+              <h3><span class="en">Classrooms & Campus Life</span><span class="gu" lang="gu">વર્ગખંડ અને શાળા જીવન</span></h3>
+              <p><span class="en">Recess & classroom moments</span><span class="gu" lang="gu">ક્લાસરૂમની પળો</span></p>
+            </div>
+          </button>
+
+          <button type="button" class="album-card" data-open-album="transport">
+            <div class="album-cover">
+              <img src="assets/images/bus-600.webp" alt="School Transport" loading="lazy">
+              <span class="album-badge">1 Photo</span>
+            </div>
+            <div class="album-info">
+              <h3><span class="en">School Transport</span><span class="gu" lang="gu">શાળા પરિવહન</span></h3>
+              <p><span class="en">Safe school bus facility</span><span class="gu" lang="gu">સુરક્ષિત શાળા બસ સુવિધા</span></p>
+            </div>
+          </button>
+
+          <button type="button" class="album-card" data-open-album="all">
+            <div class="album-cover">
+              <img src="assets/images/v-campus-600.webp" alt="All School Photos" loading="lazy">
+              <span class="album-badge">All 14 Photos</span>
+            </div>
+            <div class="album-info">
+              <h3><span class="en">View All Photos</span><span class="gu" lang="gu">બધા ફોટા જુઓ</span></h3>
+              <p><span class="en">Browse complete photo gallery</span><span class="gu" lang="gu">સંપૂર્ણ ફોટો ગેલેરી જુઓ</span></p>
+            </div>
+          </button>
+        </div>
+
+        <!-- PHOTOS VIEW (Opens when an album is clicked) -->
+        <div id="photosView" hidden>
+          <div class="album-toolbar">
+            <button type="button" class="back-albums-btn" id="backToAlbums">
+              ← <span class="en">Back to Albums</span><span class="gu" lang="gu">આલ્બમ્સ પર પાછા જાઓ</span>
+            </button>
+            <h2 class="active-album-title" id="activeAlbumHeading">Album</h2>
+          </div>
+
+          <div class="flt" role="group" aria-label="Filter" hidden>
+            <button type="button" class="chip" data-f="all" aria-pressed="true"><span class="en">All</span><span class="gu" lang="gu">બધા</span></button>
+            <button type="button" class="chip" data-f="building" aria-pressed="false"><span class="en">School Building</span><span class="gu" lang="gu">શાળા ઇમારત</span></button>
+            <button type="button" class="chip" data-f="classrooms" aria-pressed="false"><span class="en">Classrooms</span><span class="gu" lang="gu">વર્ગખંડ</span></button>
+            <button type="button" class="chip" data-f="events" aria-pressed="false"><span class="en">School Events</span><span class="gu" lang="gu">કાર્યક્રમો</span></button>
+            <button type="button" class="chip" data-f="activities" aria-pressed="false"><span class="en">Student Activities</span><span class="gu" lang="gu">પ્રવૃત્તિઓ</span></button>
+            <button type="button" class="chip" data-f="achievements" aria-pressed="false"><span class="en">Achievements</span><span class="gu" lang="gu">સિદ્ધિઓ</span></button>
+            <button type="button" class="chip" data-f="teachers" aria-pressed="false"><span class="en">Teachers</span><span class="gu" lang="gu">શિક્ષકો</span></button>
+            <button type="button" class="chip" data-f="celebrations" aria-pressed="false"><span class="en">Celebrations</span><span class="gu" lang="gu">ઉજવણી</span></button>
+            <button type="button" class="chip" data-f="transport" aria-pressed="false"><span class="en">Transport</span><span class="gu" lang="gu">પરિવહન</span></button>
+          </div>
+
+          <div class="gg">
+            <button type="button" class="gi tilt" data-cat="building" data-full="assets/images/building.webp" data-w="224" data-h="298" data-en="School building" data-gu="અમારી શાળાની ઇમારત">
+              <img src="assets/images/building-600.webp" width="224" height="298" alt="School building" loading="lazy" decoding="async">
+              <span><span class="en">School building</span><span class="gu" lang="gu">અમારી શાળાની ઇમારત</span></span>
+            </button>
+
+            <button type="button" class="gi tilt" data-cat="celebrations" data-full="assets/images/diwali.webp" data-w="1200" data-h="900" data-en="Diwali celebration: the school lit up" data-gu="દિવાળી ઉજવણી: રોશનીથી ઝગમગતી શાળા">
+              <img src="assets/images/diwali-600.webp" width="600" height="450" alt="Diwali celebration: the school lit up" loading="lazy" decoding="async">
+              <span><span class="en">Diwali celebration: the school lit up</span><span class="gu" lang="gu">દિવાળી ઉજવણી: રોશનીથી ઝગમગતી શાળા</span></span>
+            </button>
+
+            <button type="button" class="gi tilt" data-cat="activities" data-full="assets/images/kite.webp" data-w="1200" data-h="900" data-en="Kite-making activity" data-gu="પતંગ બનાવવાની પ્રવૃત્તિ">
+              <img src="assets/images/kite-600.webp" width="600" height="450" alt="Kite-making activity" loading="lazy" decoding="async">
+              <span><span class="en">Kite-making activity</span><span class="gu" lang="gu">પતંગ બનાવવાની પ્રવૃત્તિ</span></span>
+            </button>
+
+            <button type="button" class="gi tilt" data-cat="classrooms" data-full="assets/images/recess.webp" data-w="1200" data-h="900" data-en="Recess time in class" data-gu="ક્લાસમાં રિસેસનો સમય">
+              <img src="assets/images/recess-600.webp" width="600" height="450" alt="Recess time in class" loading="lazy" decoding="async">
+              <span><span class="en">Recess time in class</span><span class="gu" lang="gu">ક્લાસમાં રિસેસનો સમય</span></span>
+            </button>
+
+            <button type="button" class="gi tilt" data-cat="transport" data-full="assets/images/bus.webp" data-w="1200" data-h="900" data-en="School bus" data-gu="શાળાની બસ">
+              <img src="assets/images/bus-600.webp" width="600" height="450" alt="School bus" loading="lazy" decoding="async">
+              <span><span class="en">School bus</span><span class="gu" lang="gu">શાળાની બસ</span></span>
+            </button>
+
+            <button type="button" class="gi tilt" data-cat="teachers" data-full="assets/images/teachers.webp" data-w="1200" data-h="676" data-en="Our teaching staff" data-gu="અમારો શિક્ષકગણ">
+              <img src="assets/images/teachers-600.webp" width="600" height="338" alt="Our teaching staff" loading="lazy" decoding="async">
+              <span><span class="en">Our teaching staff</span><span class="gu" lang="gu">અમારો શિક્ષકગણ</span></span>
+            </button>
+
+            <button type="button" class="gi tilt" data-cat="activities" data-full="assets/images/v-hall.webp" data-w="640" data-h="480" data-en="Students at an educational programme" data-gu="શૈક્ષણિક કાર્યક્રમમાં વિદ્યાર્થીઓ">
+              <img src="assets/images/v-hall-600.webp" width="600" height="450" alt="Students at an educational programme" loading="lazy" decoding="async">
+              <span><span class="en">Students at an educational programme</span><span class="gu" lang="gu">શૈક્ષણિક કાર્યક્રમમાં વિદ્યાર્થીઓ</span></span>
+            </button>
+
+            <button type="button" class="gi tilt" data-cat="activities" data-full="assets/images/v-campus.webp" data-w="640" data-h="480" data-en="Educational visit: university campus" data-gu="શૈક્ષણિક મુલાકાત: યુનિવર્સિટી કેમ્પસ">
+              <img src="assets/images/v-campus-600.webp" width="600" height="450" alt="Educational visit: university campus" loading="lazy" decoding="async">
+              <span><span class="en">Educational visit: university campus</span><span class="gu" lang="gu">શૈક્ષણિક મુલાકાત: યુનિવર્સિટી કેમ્પસ</span></span>
+            </button>
+
+            <button type="button" class="gi tilt" data-cat="activities" data-full="assets/images/v-plane.webp" data-w="640" data-h="640" data-en="Students on an educational visit" data-gu="શૈક્ષણિક મુલાકાતમાં વિદ્યાર્થીઓ">
+              <img src="assets/images/v-plane-600.webp" width="600" height="600" alt="Students on an educational visit" loading="lazy" decoding="async">
+              <span><span class="en">Students on an educational visit</span><span class="gu" lang="gu">શૈક્ષણિક મુલાકાતમાં વિદ્યાર્થીઓ</span></span>
+            </button>
+
+            <button type="button" class="gi tilt" data-cat="teachers" data-full="assets/images/v-plaque.webp" data-w="640" data-h="360" data-en="Educators on an institutional visit" data-gu="સંસ્થાની મુલાકાતે શિક્ષકો">
+              <img src="assets/images/v-plaque-600.webp" width="600" height="338" alt="Educators on an institutional visit" loading="lazy" decoding="async">
+              <span><span class="en">Educators on an institutional visit</span><span class="gu" lang="gu">સંસ્થાની મુલાકાતે શિક્ષકો</span></span>
+            </button>
+
+            <button type="button" class="gi tilt" data-cat="events" data-full="assets/images/seminar.webp" data-w="640" data-h="480" data-en="Educators’ seminar" data-gu="શિક્ષકો માટે સેમિનાર">
+              <img src="assets/images/seminar-600.webp" width="600" height="450" alt="Educators’ seminar" loading="lazy" decoding="async">
+              <span><span class="en">Educators’ seminar</span><span class="gu" lang="gu">શિક્ષકો માટે સેમિનાર</span></span>
+            </button>
+
+            <button type="button" class="gi tilt" data-cat="events" data-full="assets/images/speaker.webp" data-w="640" data-h="480" data-en="Seminar: giving students a learning experience" data-gu="સેમિનાર: વિદ્યાર્થીઓને લર્નિંગ એક્સપિરિયન્સ">
+              <img src="assets/images/speaker-600.webp" width="600" height="450" alt="Seminar: giving students a learning experience" loading="lazy" decoding="async">
+              <span><span class="en">Seminar: giving students a learning experience</span><span class="gu" lang="gu">સેમિનાર: વિદ્યાર્થીઓને લર્નિંગ એક્સપિરિયન્સ</span></span>
+            </button>
+
+            <button type="button" class="gi tilt" data-cat="teachers" data-full="assets/images/selfie.webp" data-w="640" data-h="480" data-en="Team visit memories" data-gu="ટીમની મુલાકાતની યાદો">
+              <img src="assets/images/selfie-600.webp" width="600" height="450" alt="Team visit memories" loading="lazy" decoding="async">
+              <span><span class="en">Team visit memories</span><span class="gu" lang="gu">ટીમની મુલાકાતની યાદો</span></span>
+            </button>
+
+            <button type="button" class="gi tilt" data-cat="achievements" data-full="assets/images/award.webp" data-w="1200" data-h="1062" data-en="Parul University award ceremony" data-gu="પારુલ યુનિવર્સિટી એવોર્ડ સમારોહ">
+              <img src="assets/images/award-600.webp" width="600" height="531" alt="Parul University award ceremony" loading="lazy" decoding="async">
+              <span><span class="en">Parul University award ceremony</span><span class="gu" lang="gu">પારુલ યુનિવર્સિટી એવોર્ડ સમારોહ</span></span>
+            </button>
+          </div>
+          <p id="gem" class="note" hidden><span class="en">Photographs for this category will be added soon.</span><span class="gu" lang="gu">આ શ્રેણીના ફોટા ટૂંક સમયમાં ઉમેરાશે.</span></p>
+        </div>
+      </div>
+    </section>
+
+    <dialog id="lb" aria-label="Image viewer">
+      <button class="lc" id="lx" aria-label="Close">×</button>
+      <button class="ln lp" id="lpv" aria-label="Previous">‹</button>
+      <figure>
+        <img id="li" alt="">
+        <figcaption id="lcap"></figcaption>
+      </figure>
+      <button class="ln lnx" id="lnx" aria-label="Next">›</button>
+    </dialog>
+  </main>
+
+  <footer class="ft">
+    <div class="wrap">
+      <div class="fg">
+        <div>
+          <a class="brand" href="index.html">
+            <img src="assets/images/NEW LOGO.jpg" width="52" height="52" alt="" loading="lazy">
+            <span>Saraswati &amp; K.T. Patel School</span>
+          </a>
+          <p><span class="en">Nursery to Standard 12 (Commerce) · English &amp; Gujarati medium</span><span class="gu" lang="gu">નર્સરીથી ધોરણ ૧૨ (કોમર્સ) · અંગ્રેજી અને ગુજરાતી માધ્યમ</span></p>
+          <div class="socs">
+            <a class="soc" href="https://www.facebook.com/SaraswatiKtpatelschool" target="_blank" rel="noopener noreferrer" aria-label="Facebook (opens in a new tab)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 8h3V4.5h-3A4.5 4.5 0 0 0 9.5 9v2H7v3.5h2.5V21H13v-6.5h3l.5-3.5H13V9.5c0-.8.4-1.5 1-1.5z"/></svg></a>
+            <a class="soc" href="https://www.instagram.com/saraswati_ktpatelschool/" target="_blank" rel="noopener noreferrer" aria-label="Instagram (opens in a new tab)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6"/></svg></a>
+            <a class="soc" href="https://www.youtube.com/c/KTPATELENGLISHSCHOOL" target="_blank" rel="noopener noreferrer" aria-label="YouTube (opens in a new tab)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.5v5l4.5-2.5z"/></svg></a>
+          </div>
+        </div>
+        <div>
+          <h3><span class="en">Saraswati Vidhyalaya</span><span class="gu" lang="gu">સરસ્વતી વિદ્યાલય</span></h3>
+          <p><span class="en">10, Ranchhodray Nagar, Near Uma Tenament, Near Talav, Jagatpur Road, Chandlodiya, Ahmedabad – 382481, Gujarat, India</span><span class="gu" lang="gu">૧૦, રણછોડરાય નગર, ઉમા ટેનામેન્ટ પાસે, તળાવ પાસે, જગતપુર રોડ, ચાંદલોડિયા, અમદાવાદ – ૩૮૨૪૮૧, ગુજરાત, ભારત</span></p>
+          <p><a href="tel:+916359343434">+91 63593 43434</a><br><a href="mailto:saraswatividhyalaya2412@gmail.com">saraswatividhyalaya2412@gmail.com</a></p>
+          <p><span class="en">Emergency</span><span class="gu" lang="gu">કટોકટી</span>: <a href="tel:+919924262598">+91 99242 62598</a></p>
+        </div>
+        <div>
+          <h3><span class="en">K.T. Patel School</span><span class="gu" lang="gu">કે.ટી. પટેલ સ્કૂલ</span></h3>
+          <p><span class="en">10, Ranchhodray Nagar, Near Uma Tenament, Near Talav, Jagatpur Road, Chandlodiya, Ahmedabad – 382481, Gujarat, India</span><span class="gu" lang="gu">૧૦, રણછોડરાય નગર, ઉમા ટેનામેન્ટ પાસે, તળાવ પાસે, જગતપુર રોડ, ચાંદલોડિયા, અમદાવાદ – ૩૮૨૪૮૧, ગુજરાત, ભારત</span></p>
+          <p><a href="tel:+916359818181">+91 63598 18181</a><br><a href="mailto:ktpatelengmedschool2012@gmail.com">ktpatelengmedschool2012@gmail.com</a></p>
+          <p><span class="en">Emergency</span><span class="gu" lang="gu">કટોકટી</span>: <a href="tel:+919924262598">+91 99242 62598</a></p>
+        </div>
+        <div>
+          <h3><span class="en">Quick links</span><span class="gu" lang="gu">ઝડપી લિંક્સ</span></h3>
+          <ul class="pl">
+            <li><a href="about.html"><span class="en">About Us</span><span class="gu" lang="gu">અમારા વિશે</span></a></li>
+            <li><a href="academics.html"><span class="en">Academics</span><span class="gu" lang="gu">અભ્યાસ</span></a></li>
+            <li><a href="admissions.html"><span class="en">Admissions</span><span class="gu" lang="gu">પ્રવેશ</span></a></li>
+            <li><a href="gallery.html"><span class="en">Gallery</span><span class="gu" lang="gu">ગેલેરી</span></a></li>
+            <li><a href="contact.html"><span class="en">Contact Us</span><span class="gu" lang="gu">સંપર્ક</span></a></li>
+            <li><a href="rules.html"><span class="en">Rules & Regulations</span><span class="gu" lang="gu">નિયમો</span></a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="cp">© <span id="yr">2026</span> Saraswati &amp; K.T. Patel School. <span class="en">All rights reserved.</span><span class="gu" lang="gu">સર્વ હક્ક સુરક્ષિત.</span></p>
+      <p class="cp">Created by Amitbhai D. suthar ( STD 12 com. G.M )</p>
+    </div>
+  </footer>
+
+  <a class="wfab" href="https://wa.me/916359343434?text=Hello%2C%20I%20would%20like%20to%20know%20more%20about%20Saraswati%20%26%20K.T.%20Patel%20School." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp (opens in a new tab)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.6-4.7A8.5 8.5 0 1 1 8 19.5L3 21z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2z"/></svg></a>
+  <button class="top" id="top" aria-label="Back to top" hidden>↑</button>
+
+  <script src="js/main.js" defer></script>
+  <script src="js/navigation.js" defer></script>
+  <script src="js/gallery.js" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const dd = document.querySelector('.dd');
+      const ddBtn = dd ? dd.querySelector('button') : null;
+      const closeDd = () => {
+        if (!dd || !ddBtn) return;
+        dd.classList.remove('is-open');
+        ddBtn.setAttribute('aria-expanded', 'false');
+      };
+      if (dd && ddBtn) {
+        closeDd();
+        ddBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const next = !dd.classList.contains('is-open');
+          dd.classList.toggle('is-open', next);
+          ddBtn.setAttribute('aria-expanded', String(next));
+        });
+        document.addEventListener('click', (e) => {
+          if (!dd.contains(e.target)) closeDd();
+        });
+        window.addEventListener('scroll', closeDd, { passive: true });
+      }
+
+      const albumsView = document.getElementById('albumsView');
+      const photosView = document.getElementById('photosView');
+      const backBtn = document.getElementById('backToAlbums');
+      const heading = document.getElementById('activeAlbumHeading');
+
+      document.querySelectorAll('[data-open-album]').forEach(card => {
+        card.addEventListener('click', () => {
+          const cat = card.getAttribute('data-open-album');
+          const titleEl = card.querySelector('h3');
+          if (titleEl && heading) heading.innerHTML = titleEl.innerHTML;
+          if (albumsView) albumsView.hidden = true;
+          if (photosView) photosView.hidden = false;
+          const chip = document.querySelector(`.flt .chip[data-f="${cat}"]`);
+          if (chip) chip.click();
+        });
+      });
+
+      if (backBtn) {
+        backBtn.addEventListener('click', () => {
+          if (photosView) photosView.hidden = true;
+          if (albumsView) albumsView.hidden = false;
+        });
+      }
+    });
+  </script>
+</body>
+</html>

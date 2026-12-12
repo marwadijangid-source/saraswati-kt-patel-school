@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <script>try{if(localStorage.getItem('lang')==='gu')document.documentElement.lang='gu'}catch(e){}</script>
+  <title>Affiliation &amp; Recognition Letters | Saraswati &amp; K.T. Patel School</title>
+  <meta name="description" content="Official recognition and permission letters for Saraswati &amp; K.T. Patel School, Chandlodiya, Ahmedabad across English and Gujarati mediums.">
+  <link rel="canonical" href="https://saraswati-ktpatelschool.com/affiliation.html">
+  <meta name="theme-color" content="#0D1530">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Saraswati &amp; K.T. Patel School">
+  <meta property="og:title" content="Affiliation &amp; Recognition Letters | Saraswati &amp; K.T. Patel School">
+  <meta property="og:description" content="Official recognition and permission letters for Saraswati &amp; K.T. Patel School, Chandlodiya, Ahmedabad across English and Gujarati mediums.">
+  <meta property="og:url" content="https://saraswati-ktpatelschool.com/affiliation.html">
+  <meta property="og:image" content="https://saraswati-ktpatelschool.com/assets/images/NEW LOGO.jpg">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Affiliation &amp; Recognition Letters | Saraswati &amp; K.T. Patel School">
+  <meta name="twitter:description" content="Official recognition and permission letters for Saraswati &amp; K.T. Patel School, Chandlodiya, Ahmedabad across English and Gujarati mediums.">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/animations.css">
+
+  <style>
+    .aff-wrap {
+      padding-top: 28px;
+      padding-bottom: 56px;
+    }
+
+    .album-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 24px;
+      margin-top: 16px;
+    }
+
+    .album-card {
+      background: #ffffff;
+      border: 1px solid rgba(13, 21, 48, 0.1);
+      border-radius: 16px;
+      overflow: hidden;
+      padding: 0;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 8px 24px rgba(13, 21, 48, 0.06);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .album-card:hover,
+    .album-card:focus-visible {
+      transform: translateY(-5px);
+      box-shadow: 0 14px 30px rgba(13, 21, 48, 0.13);
+      border-color: rgba(13, 21, 48, 0.28);
+      outline: none;
+    }
+
+    .album-cover {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: linear-gradient(135deg, #f3f5fa 0%, #e7ecf7 100%);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .album-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .album-card:hover .album-cover img {
+      transform: scale(1.04);
+    }
+
+    .album-badge {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(13, 21, 48, 0.88);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+      backdrop-filter: blur(4px);
+    }
+
+    .album-info {
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .album-info h3 {
+      margin: 0;
+      font-size: 1.08rem;
+      line-height: 1.35;
+      color: #0D1530;
+    }
+
+    .album-info p {
+      margin: 0;
+      font-size: 0.88rem;
+      line-height: 1.45;
+      color: #4f5973;
+    }
+
+    .album-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 22px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(13, 21, 48, 0.12);
+    }
+
+    .back-albums-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #0D1530;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .back-albums-btn:hover,
+    .back-albums-btn:focus-visible {
+      background: #1b2c63;
+      outline: none;
+    }
+
+    .active-album-title {
+      margin: 0;
+      font-size: 1.28rem;
+      color: #0D1530;
+    }
+
+    .letter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      gap: 22px;
+    }
+
+    .letter-item {
+      background: #ffffff;
+      border: 1px solid rgba(13, 21, 48, 0.12);
+      border-radius: 14px;
+      overflow: hidden;
+      padding: 0;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 6px 18px rgba(13, 21, 48, 0.06);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .letter-item:hover,
+    .letter-item:focus-visible {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 26px rgba(13, 21, 48, 0.12);
+      outline: none;
+    }
+
+    .letter-thumb {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      background: #f4f6fb;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid rgba(13, 21, 48, 0.08);
+    }
+
+    .letter-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    .letter-caption {
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #0D1530;
+      line-height: 1.35;
+    }
+
+    .img-fallback {
+      width: 100%;
+      height: 100%;
+      min-height: 180px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 16px;
+      text-align: center;
+      background: #f2f5fc;
+      color: #36415c;
+      font-size: 0.82rem;
+      line-height: 1.35;
+      word-break: break-word;
+    }
+
+    .img-fallback strong {
+      font-size: 0.88rem;
+      color: #0D1530;
+    }
+
+    dialog#lb {
+      max-width: min(940px, 94vw);
+      max-height: 92vh;
+      width: 100%;
+      padding: 18px;
+      border: 1px solid rgba(13, 21, 48, 0.2);
+      border-radius: 16px;
+      background: #ffffff;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      margin: auto;
+    }
+
+    dialog#lb::backdrop {
+      background: rgba(9, 15, 34, 0.75);
+      backdrop-filter: blur(3px);
+    }
+
+    dialog#lb figure {
+      margin: 12px 0 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    dialog#lb figure img {
+      max-width: 100%;
+      max-height: 72vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    dialog#lb figcaption {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #0D1530;
+      text-align: center;
+    }
+
+    .lb-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .lb-nav-group {
+      display: flex;
+      gap: 8px;
+    }
+
+    .lb-btn {
+      background: #0D1530;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .lb-btn:hover {
+      background: #1d2f68;
+    }
+
+    /* Disable hover open & handle click dropdown toggle */
+    li.dd:hover > ul {
+      display: none !important;
+    }
+    li.dd > ul.dropdown-active {
+      display: block !important;
+    }
+  </style>
+
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["EducationalOrganization", "School"], "@id": "https://saraswati-ktpatelschool.com/#school", "name": "Saraswati & K.T. Patel School", "url": "https://saraswati-ktpatelschool.com/", "inLanguage": ["en", "gu"], "logo": "https://saraswati-ktpatelschool.com/assets/images/NEW LOGO.jpg", "image": "https://saraswati-ktpatelschool.com/assets/images/building.webp", "telephone": ["+916359343434", "+916359818181"], "email": ["saraswatividhyalaya2412@gmail.com", "ktpatelengmedschool2012@gmail.com"], "address": {"@type": "PostalAddress", "streetAddress": "10, Ranchhodray Nagar, Near Uma Tenament, Near Talav, Jagatpur Road, Chandlodiya", "addressLocality": "Ahmedabad", "addressRegion": "Gujarat", "postalCode": "382481", "addressCountry": "IN"}, "sameAs": ["https://www.facebook.com/SaraswatiKtpatelschool", "https://www.instagram.com/saraswati_ktpatelschool/", "https://www.youtube.com/c/KTPATELENGLISHSCHOOL"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://saraswati-ktpatelschool.com/"}, {"@type": "ListItem", "position": 2, "name": "Affiliation & Recognition", "item": "https://saraswati-ktpatelschool.com/affiliation.html"}]}]}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="prog" id="prog"></div>
+  <div class="ann" id="ann" hidden><p id="annt"></p></div>
+
+  <div class="hd">
+    <div class="wrap hdi">
+      <a class="brand" href="index.html">
+        <img src="assets/images/NEW LOGO.jpg" width="52" height="52" alt="Saraswati &amp; K.T. Patel School logo">
+        <span>Saraswati &amp; K.T. Patel School<small><span class="en">Chandlodiya, Ahmedabad</span><span class="gu" lang="gu">ચાંદલોડિયા, અમદાવાદ</span></small></span>
+      </a>
+      <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span><span></span><span></span></button>
+      <nav id="menu" aria-label="Main">
+        <ul>
+          <li><a href="index.html"><span class="en">Home</span><span class="gu" lang="gu">હોમ</span></a></li>
+          <li class="dd">
+            <button type="button" aria-expanded="false" aria-haspopup="true"><span class="en">School</span><span class="gu" lang="gu">શાળા</span> ▾</button>
+            <ul>
+              <li><a href="about.html"><span class="en">About Us</span><span class="gu" lang="gu">અમારા વિશે</span></a></li>
+              <li><a href="principal.html"><span class="en">Principal’s Message</span><span class="gu" lang="gu">આચાર્યશ્રીનો સંદેશ</span></a></li>
+              <li><a href="inspiration.html"><span class="en">Inspiration &amp; Legacy</span><span class="gu" lang="gu">પ્રેરણા અને વારસો</span></a></li>
+              <li><a href="vision-mission.html"><span class="en">Vision &amp; Mission</span><span class="gu" lang="gu">વિઝન અને મિશન</span></a></li>
+              <li><a href="achievements.html"><span class="en">Awards &amp; Achievements</span><span class="gu" lang="gu">પુરસ્કારો અને સિદ્ધિઓ</span></a></li>
+              <li><a href="rules.html"><span class="en">Rules &amp; Regulations</span><span class="gu" lang="gu">નિયમો અને વિનિયમો</span></a></li>
+              <li><a href="affiliation.html" aria-current="page"><span class="en">Affiliation &amp; Letters</span><span class="gu" lang="gu">મંજૂરી પત્રો</span></a></li>
+            </ul>
+          </li>
+          <li><a href="academics.html"><span class="en">Academics</span><span class="gu" lang="gu">અભ્યાસ</span></a></li>
+          <li><a href="facilities.html"><span class="en">Facilities</span><span class="gu" lang="gu">સુવિધાઓ</span></a></li>
+          <li><a href="admissions.html"><span class="en">Admissions</span><span class="gu" lang="gu">પ્રવેશ</span></a></li>
+          <li><a href="gallery.html"><span class="en">Gallery</span><span class="gu" lang="gu">ગેલેરી</span></a></li>
+          <li><a href="contact.html"><span class="en">Contact</span><span class="gu" lang="gu">સંપર્ક</span></a></li>
+        </ul>
+        <button type="button" class="lang" id="lang" aria-label="Change language">ગુજરાતી</button>
+        <a class="btn" href="admissions.html"><span class="en">Enquire Now</span><span class="gu" lang="gu">પ્રવેશ પૂછપરછ</span></a>
+      </nav>
+    </div>
+  </div>
+
+  <main id="main">
+    <header class="ph">
+      <div class="wrap">
+        <nav class="bc" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="index.html"><span class="en">Home</span><span class="gu" lang="gu">હોમ</span></a></li>
+            <li aria-current="page"><span class="en">Affiliation &amp; Permission Letters</span><span class="gu" lang="gu">મંજૂરી અને માન્યતા પત્રો</span></li>
+          </ol>
+        </nav>
+        <span class="kick"><span class="en">Official Permissions</span><span class="gu" lang="gu">સત્તાવાર મંજૂરી</span></span>
+        <h1><span class="en">Affiliation &amp; Recognition Albums</span><span class="gu" lang="gu">માન્યતા અને મંજૂરી પત્ર આલ્બમ્સ</span></h1>
+        <p class="lead"><span class="en">All school recognition and class permission letters organized by album.</span><span class="gu" lang="gu">આલ્બમ મુજબ ગોઠવાયેલા શાળા માન્યતા અને વર્ગ મંજૂરી પત્રો.</span></p>
+      </div>
+    </header>
+
+    <section class="aff-wrap">
+      <div class="wrap">
+        <div id="affAlbumsView" class="album-grid"></div>
+
+        <div id="affLettersView" hidden>
+          <div class="album-toolbar">
+            <button type="button" class="back-albums-btn" id="affBackBtn">
+              ← <span class="en">Back to Albums</span><span class="gu" lang="gu">આલ્બમ્સ પર પાછા જાઓ</span>
+            </button>
+            <h2 class="active-album-title" id="affActiveTitle"></h2>
+          </div>
+          <div id="affLetterGrid" class="letter-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <dialog id="lb" aria-label="Permission letter viewer">
+      <div class="lb-controls">
+        <button type="button" class="lb-btn" id="lx" aria-label="Close viewer">✕ <span class="en">Close</span><span class="gu" lang="gu">બંધ કરો</span></button>
+        <div class="lb-nav-group">
+          <button type="button" class="lb-btn" id="lpv" aria-label="Previous letter">‹ <span class="en">Prev</span><span class="gu" lang="gu">પાછળ</span></button>
+          <button type="button" class="lb-btn" id="lnx" aria-label="Next letter"><span class="en">Next</span><span class="gu" lang="gu">આગળ</span> ›</button>
+        </div>
+      </div>
+      <figure>
+        <img id="li" alt="">
+        <figcaption id="lcap"></figcaption>
+      </figure>
+    </dialog>
+  </main>
+
+  <footer class="ft">
+    <div class="wrap">
+      <div class="fg">
+        <div>
+          <a class="brand" href="index.html">
+            <img src="assets/images/NEW LOGO.jpg" width="52" height="52" alt="" loading="lazy">
+            <span>Saraswati &amp; K.T. Patel School</span>
+          </a>
+          <p><span class="en">Nursery to Standard 12 (Commerce) · English &amp; Gujarati medium</span><span class="gu" lang="gu">નર્સરીથી ધોરણ ૧૨ (કોમર્સ) · અંગ્રેજી અને ગુજરાતી માધ્યમ</span></p>
+          <div class="socs">
+            <a class="soc" href="https://www.facebook.com/SaraswatiKtpatelschool" target="_blank" rel="noopener noreferrer" aria-label="Facebook (opens in a new tab)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 8h3V4.5h-3A4.5 4.5 0 0 0 9.5 9v2H7v3.5h2.5V21H13v-6.5h3l.5-3.5H13V9.5c0-.8.4-1.5 1-1.5z"/></svg></a>
+            <a class="soc" href="https://www.instagram.com/saraswati_ktpatelschool/" target="_blank" rel="noopener noreferrer" aria-label="Instagram (opens in a new tab)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6"/></svg></a>
+            <a class="soc" href="https://www.youtube.com/c/KTPATELENGLISHSCHOOL" target="_blank" rel="noopener noreferrer" aria-label="YouTube (opens in a new tab)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.5v5l4.5-2.5z"/></svg></a>
+          </div>
+        </div>
+        <div>
+          <h3><span class="en">Saraswati Vidhyalaya</span><span class="gu" lang="gu">સરસ્વતી વિદ્યાલય</span></h3>
+          <p><span class="en">10, Ranchhodray Nagar, Near Uma Tenament, Near Talav, Jagatpur Road, Chandlodiya, Ahmedabad – 382481, Gujarat, India</span><span class="gu" lang="gu">૧૦, રણછોડરાય નગર, ઉમા ટેનામેન્ટ પાસે, તળાવ પાસે, જગતપુર રોડ, ચાંદલોડિયા, અમદાવાદ – ૩૮૨૪૮૧, ગુજરાત, ભારત</span></p>
+          <p><a href="tel:+916359343434">+91 63593 43434</a><br><a href="mailto:saraswatividhyalaya2412@gmail.com">saraswatividhyalaya2412@gmail.com</a></p>
+          <p><span class="en">Emergency</span><span class="gu" lang="gu">કટોકટી</span>: <a href="tel:+919924262598">+91 99242 62598</a></p>
+        </div>
+        <div>
+          <h3><span class="en">K.T. Patel School</span><span class="gu" lang="gu">કે.ટી. પટેલ સ્કૂલ</span></h3>
+          <p><span class="en">10, Ranchhodray Nagar, Near Uma Tenament, Near Talav, Jagatpur Road, Chandlodiya, Ahmedabad – 382481, Gujarat, India</span><span class="gu" lang="gu">૧૦, રણછોડરાય નગર, ઉમા ટેનામેન્ટ પાસે, તળાવ પાસે, જગતપુર રોડ, ચાંદલોડિયા, અમદાવાદ – ૩૮૨૪૮૧, ગુજરાત, ભારત</span></p>
+          <p><a href="tel:+916359818181">+91 63598 18181</a><br><a href="mailto:ktpatelengmedschool2012@gmail.com">ktpatelengmedschool2012@gmail.com</a></p>
+          <p><span class="en">Emergency</span><span class="gu" lang="gu">કટોકટી</span>: <a href="tel:+919924262598">+91 99242 62598</a></p>
+        </div>
+        <div>
+          <h3><span class="en">Quick links</span><span class="gu" lang="gu">ઝડપી લિંક્સ</span></h3>
+          <ul class="pl">
+            <li><a href="about.html"><span class="en">About Us</span><span class="gu" lang="gu">અમારા વિશે</span></a></li>
+            <li><a href="academics.html"><span class="en">Academics</span><span class="gu" lang="gu">અભ્યાસ</span></a></li>
+            <li><a href="admissions.html"><span class="en">Admissions</span><span class="gu" lang="gu">પ્રવેશ</span></a></li>
+            <li><a href="gallery.html"><span class="en">Gallery</span><span class="gu" lang="gu">ગેલેરી</span></a></li>
+            <li><a href="affiliation.html"><span class="en">Affiliation</span><span class="gu" lang="gu">માન્યતા પત્રો</span></a></li>
+            <li><a href="contact.html"><span class="en">Contact Us</span><span class="gu" lang="gu">સંપર્ક</span></a></li>
+            <li><a href="rules.html"><span class="en">Rules &amp; Regulations</span><span class="gu" lang="gu">નિયમો</span></a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="cp">© <span id="yr">2026</span> Saraswati &amp; K.T. Patel School. <span class="en">All rights reserved.</span><span class="gu" lang="gu">સર્વ હક્ક સુરક્ષિત.</span></p>
+      <p class="cp" style="margin-top: 6px;">Created by Amitbhai D. suthar ( STD 12 com. G.M )</p>
+    </div>
+  </footer>
+
+  <a class="wfab" href="https://wa.me/916359343434?text=Hello%2C%20I%20would%20like%20to%20know%20more%20about%20Saraswati%20%26%20K.T.%20Patel%20School." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp (opens in a new tab)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.6-4.7A8.5 8.5 0 1 1 8 19.5L3 21z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2z"/></svg></a>
+  <button class="top" id="top" aria-label="Back to top" hidden>↑</button>
+
+  <script src="js/main.js" defer></script>
+  <script src="js/navigation.js" defer></script>
+  <script>
+    // School Dropdown Toggle Fix
+    document.addEventListener("DOMContentLoaded", function() {
+      const ddLi = document.querySelector('li.dd');
+      if (!ddLi) return;
+      const btn = ddLi.querySelector('button');
+      const dropdownUl = ddLi.querySelector('ul');
+
+      if (btn && dropdownUl) {
+        dropdownUl.style.display = 'none';
+        btn.setAttribute('aria-expanded', 'false');
+
+        btn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          const isOpen = dropdownUl.classList.toggle('dropdown-active');
+          btn.setAttribute('aria-expanded', isOpen);
+          dropdownUl.style.display = isOpen ? 'block' : 'none';
+        });
+
+        document.addEventListener('click', function(e) {
+          if (!ddLi.contains(e.target)) {
+            dropdownUl.classList.remove('dropdown-active');
+            dropdownUl.style.display = 'none';
+            btn.setAttribute('aria-expanded', 'false');
+          }
+        });
+
+        window.addEventListener('scroll', function() {
+          if (dropdownUl.classList.contains('dropdown-active')) {
+            dropdownUl.classList.remove('dropdown-active');
+            dropdownUl.style.display = 'none';
+            btn.setAttribute('aria-expanded', 'false');
+          }
+        }, { passive: true });
+      }
+    });
+
+    (function () {
+      const PERMISSIONS_FOLDER = "assets/permissions/";
+
+      const ALBUMS = [
+        {
+          id: "std-1-4-guj",
+          titleEn: "Std. 1 to 4 Permission (Gujarati Medium)",
+          titleGu: "ધોરણ ૧ થી ૪ મંજૂરી પત્ર (ગુજરાતી માધ્યમ)",
+          descEn: "Gujarati medium primary permission letters (3 pages)",
+          descGu: "ગુજરાતી માધ્યમ પ્રાથમિક મંજૂરી પત્રો (૩ પાના)",
+          files: [
+            { file: "Std-1-to-4-Permission-Letter-Gujarati1edit.jpg", en: "Std. 1 to 4 Gujarati Permission — Page 1", gu: "ધોરણ ૧ થી ૪ ગુજરાતી મંજૂરી — પાના ૧" },
+            { file: "Std-1-to-4-Permission-Letter-Gujarati2edit.jpg", en: "Std. 1 to 4 Gujarati Permission — Page 2", gu: "ધોરણ ૧ થી ૪ ગુજરાતી મંજૂરી — પાના ૨" },
+            { file: "Std-1-to-4-Permission-Letter-Gujarati3edit.jpg", en: "Std. 1 to 4 Gujarati Permission — Page 3", gu: "ધોરણ ૧ થી ૪ ગુજરાતી મંજૂરી — પાના ૩" }
+          ]
+        },
+        {
+          id: "std-5-guj",
+          titleEn: "Std. 5 Permission (Gujarati Medium)",
+          titleGu: "ધોરણ ૫ મંજૂરી પત્ર (ગુજરાતી માધ્યમ)",
+          descEn: "Gujarati medium Std. 5 permission letters (2 pages)",
+          descGu: "ગુજરાતી માધ્યમ ધોરણ ૫ મંજૂરી પત્રો (૨ પાના)",
+          files: [
+            { file: "std-5-guj-1edit.jpg", en: "Std. 5 Gujarati Permission — Page 1", gu: "ધોરણ ૫ ગુજરાતી મંજૂરી — પાના ૧" },
+            { file: "std-5-guj-2edit.jpg", en: "Std. 5 Gujarati Permission — Page 2", gu: "ધોરણ ૫ ગુજરાતી મંજૂરી — પાના ૨" }
+          ]
+        },
+        {
+          id: "std-6-7-guj",
+          titleEn: "Std. 6 to 7 Permission (Gujarati Medium)",
+          titleGu: "ધોરણ ૬ થી ૭ મંજૂરી પત્ર (ગુજરાતી માધ્યમ)",
+          descEn: "Gujarati medium Std. 6 to 7 permission letters (2 pages)",
+          descGu: "ગુજરાતી માધ્યમ ધોરણ ૬ થી ૭ મંજૂરી પત્રો (૨ પાના)",
+          files: [
+            { file: "std-6-to-7-guj-1edit.jpg", en: "Std. 6 to 7 Gujarati Permission — Page 1", gu: "ધોરણ ૬ થી ૭ ગુજરાતી મંજૂરી — પાના ૧" },
+            { file: "std-6-to-7-guj-2.jpg", en: "Std. 6 to 7 Gujarati Permission — Page 2", gu: "ધોરણ ૬ થી ૭ ગુજરાતી મંજૂરી — પાના ૨" }
+          ]
+        },
+        {
+          id: "std-8-guj",
+          titleEn: "Std. 8 Permission (Gujarati Medium)",
+          titleGu: "ધોરણ ૮ મંજૂરી પત્ર (ગુજરાતી માધ્યમ)",
+          descEn: "Gujarati medium Std. 8 permission letters (4 pages)",
+          descGu: "ગુજરાતી માધ્યમ ધોરણ ૮ મંજૂરી પત્રો (૪ પાના)",
+          files: [
+            { file: "std-8-guj-1edit.jpg", en: "Std. 8 Gujarati Permission — Page 1", gu: "ધોરણ ૮ ગુજરાતી મંજૂરી — પાના ૧" },
+            { file: "std-8-guj-2.jpg", en: "Std. 8 Gujarati Permission — Page 2", gu: "ધોરણ ૮ ગુજરાતી મંજૂરી — પાના ૨" },
+            { file: "std-8-guj-3.jpg", en: "Std. 8 Gujarati Permission — Page 3", gu: "ધોરણ ૮ ગુજરાતી મંજૂરી — પાના ૩" },
+            { file: "std-8-guj-4.jpg", en: "Std. 8 Gujarati Permission — Page 4", gu: "ધોરણ ૮ ગુજરાતી મંજૂરી — પાના ૪" }
+          ]
+        },
+        {
+          id: "std-8-10-comp-guj",
+          titleEn: "Std. 8 to 10 Computer Subject (Gujarati Medium)",
+          titleGu: "ધોરણ ૮ થી ૧૦ કમ્પ્યુટર વિષય મંજૂરી (ગુજરાતી માધ્યમ)",
+          descEn: "Computer subject permission letter (Gujarati medium)",
+          descGu: "કમ્પ્યુટર વિષય મંજૂરી પત્ર (ગુજરાતી માધ્યમ)",
+          files: [
+            { file: "std-8-to-10-computer-guj-1.jpg", en: "Std. 8 to 10 Computer Gujarati Letter", gu: "ધોરણ ૮ થી ૧૦ કમ્પ્યુટર ગુજરાતી પત્ર" }
+          ]
+        },
+        {
+          id: "std-9-guj",
+          titleEn: "Std. 9 Permission (Gujarati Medium)",
+          titleGu: "ધોરણ ૯ મંજૂરી પત્ર (ગુજરાતી માધ્યમ)",
+          descEn: "Gujarati medium Std. 9 permission letter",
+          descGu: "ગુજરાતી માધ્યમ ધોરણ ૯ મંજૂરી પત્ર",
+          files: [
+            { file: "std-9-guj.jpg", en: "Std. 9 Gujarati Permission Letter", gu: "ધોરણ ૯ ગુજરાતી મંજૂરી પત્ર" }
+          ]
+        },
+        {
+          id: "std-10-guj",
+          titleEn: "Std. 10 Permission (Gujarati Medium)",
+          titleGu: "ધોરણ ૧૦ મંજૂરી પત્ર (ગુજરાતી માધ્યમ)",
+          descEn: "Gujarati medium Std. 10 permission letters (2 pages)",
+          descGu: "ગુજરાતી માધ્યમ ધોરણ ૧૦ મંજૂરી પત્રો (૨ પાના)",
+          files: [
+            { file: "std-10-guj1.jpg", en: "Std. 10 Gujarati Permission — Page 1", gu: "ધોરણ ૧૦ ગુજરાતી મંજૂરી — પાના ૧" },
+            { file: "std-10-guj-2.jpg", en: "Std. 10 Gujarati Permission — Page 2", gu: "ધોરણ ૧૦ ગુજરાતી મંજૂરી — પાના ૨" }
+          ]
+        },
+        {
+          id: "std-11-guj",
+          titleEn: "Std. 11 Permission (Gujarati Medium)",
+          titleGu: "ધોરણ ૧૧ મંજૂરી પત્ર (ગુજરાતી માધ્યમ)",
+          descEn: "Gujarati medium Std. 11 permission letters (2 pages)",
+          descGu: "ગુજરાતી માધ્યમ ધોરણ ૧૧ મંજૂરી પત્રો (૨ પાના)",
+          files: [
+            { file: "std-11-guj-1-1.jpg", en: "Std. 11 Gujarati Permission — Page 1", gu: "ધોરણ ૧૧ ગુજરાતી મંજૂરી — પાના ૧" },
+            { file: "std-11-guj-2.jpg", en: "Std. 11 Gujarati Permission — Page 2", gu: "ધોરણ ૧૧ ગુજરાતી મંજૂરી — પાના ૨" }
+          ]
+        },
+        {
+          id: "std-12-guj",
+          titleEn: "Std. 12 Permission (Gujarati Medium)",
+          titleGu: "ધોરણ ૧૨ મંજૂરી પત્ર (ગુજરાતી માધ્યમ)",
+          descEn: "Gujarati medium Std. 12 permission letter",
+          descGu: "ગુજરાતી માધ્યમ ધોરણ ૧૨ મંજૂરી પત્ર",
+          files: [
+            { file: "std-12-guj.jpg", en: "Std. 12 Gujarati Permission Letter", gu: "ધોરણ ૧૨ ગુજરાતી મંજૂરી પત્ર" }
+          ]
+        },
+        {
+          id: "std-1-5-eng",
+          titleEn: "Std. 1 to 5 Recognition (English Medium)",
+          titleGu: "ધોરણ ૧ થી ૫ માન્યતા પત્ર (અંગ્રેજી માધ્યમ)",
+          descEn: "English medium Std. 1 to 5 permission letters (2 pages)",
+          descGu: "અંગ્રેજી માધ્યમ ધોરણ ૧ થી ૫ મંજૂરી પત્રો (૨ પાના)",
+          files: [
+            { file: "Eng-Std-1-to-5-Permission-letter1.jpg", en: "Std. 1 to 5 English Permission — Page 1", gu: "ધોરણ ૧ થી ૫ અંગ્રેજી મંજૂરી — પાના ૧" },
+            { file: "Eng-Std-1-to-5-Permission-letter2.jpg", en: "Std. 1 to 5 English Permission — Page 2", gu: "ધોરણ ૧ થી ૫ અંગ્રેજી મંજૂરી — પાના ૨" }
+          ]
+        },
+        {
+          id: "std-6-8-eng",
+          titleEn: "Std. 6 to 8 Recognition (English Medium)",
+          titleGu: "ધોરણ ૬ થી ૮ માન્યતા પત્ર (અંગ્રેજી માધ્યમ)",
+          descEn: "English medium Std. 6 to 8 permission letters (2 pages)",
+          descGu: "અંગ્રેજી માધ્યમ ધોરણ ૬ થી ૮ મંજૂરી પત્રો (૨ પાના)",
+          files: [
+            { file: "Eng-Std-6-to-8-Permission-Letter1.jpg", en: "Std. 6 to 8 English Permission — Page 1", gu: "ધોરણ ૬ થી ૮ અંગ્રેજી મંજૂરી — પાના ૧" },
+            { file: "Eng-Std-6-to-8-Permission-Letter2.jpg", en: "Std. 6 to 8 English Permission — Page 2", gu: "ધોરણ ૬ થી ૮ અંગ્રેજી મંજૂરી — પાના ૨" }
+          ]
+        },
+        {
+          id: "std-9-eng",
+          titleEn: "Std. 9 Permission (English Medium)",
+          titleGu: "ધોરણ ૯ મંજૂરી પત્ર (અંગ્રેજી માધ્યમ)",
+          descEn: "English medium Std. 9 permission letters (2 pages)",
+          descGu: "અંગ્રેજી માધ્યમ ધોરણ ૯ મંજૂરી પત્રો (૨ પાના)",
+          files: [
+            { file: "English-Std-9-permission-letter-1.jpg", en: "Std. 9 English Permission — Page 1", gu: "ધોરણ ૯ અંગ્રેજી મંજૂરી — પાના ૧" },
+            { file: "English-Std-9-permission-letter-2.jpg", en: "Std. 9 English Permission — Page 2", gu: "ધોરણ ૯ અંગ્રેજી મંજૂરી — પાના ૨" }
+          ]
+        },
+        {
+          id: "std-10-eng",
+          titleEn: "Std. 10 Permission (English Medium)",
+          titleGu: "ધોરણ ૧૦ મંજૂરી પત્ર (અંગ્રેજી માધ્યમ)",
+          descEn: "English medium Std. 10 permission letters (2 pages)",
+          descGu: "અંગ્રેજી માધ્યમ ધોરણ ૧૦ મંજૂરી પત્રો (૨ પાના)",
+          files: [
+            { file: "english-Std-10-permission-letter-1.jpg", en: "Std. 10 English Permission — Page 1", gu: "ધોરણ ૧૦ અંગ્રેજી મંજૂરી — પાના ૧" },
+            { file: "english-Std-10-permission-letter-2.jpg", en: "Std. 10 English Permission — Page 2", gu: "ધોરણ ૧૦ અંગ્રેજી મંજૂરી — પાના ૨" }
+          ]
+        },
+        {
+          id: "std-11-eng",
+          titleEn: "Std. 11 Permission (English Medium)",
+          titleGu: "ધોરણ ૧૧ મંજૂરી પત્ર (અંગ્રેજી માધ્યમ)",
+          descEn: "English medium Std. 11 permission letters (2 pages)",
+          descGu: "અંગ્રેજી માધ્યમ ધોરણ ૧૧ મંજૂરી પત્રો (૨ પાના)",
+          files: [
+            { file: "std-11-eng-1.jpg", en: "Std. 11 English Permission — Page 1", gu: "ધોરણ ૧૧ અંગ્રેજી મંજૂરી — પાના ૧" },
+            { file: "std-11-eng-2.jpg", en: "Std. 11 English Permission — Page 2", gu: "ધોરણ ૧૧ અંગ્રેજી મંજૂરી — પાના ૨" }
+          ]
+        },
+        {
+          id: "std-12-eng",
+          titleEn: "Std. 12 Permission (English Medium)",
+          titleGu: "ધોરણ ૧૨ મંજૂરી પત્ર (અંગ્રેજી માધ્યમ)",
+          descEn: "English medium Std. 12 permission letters (2 pages)",
+          descGu: "અંગ્રેજી માધ્યમ ધોરણ ૧૨ મંજૂરી પત્રો (૨ પાના)",
+          files: [
+            { file: "std-12-eng-1.jpg", en: "Std. 12 English Permission — Page 1", gu: "ધોરણ ૧૨ અંગ્રેજી મંજૂરી — પાના ૧" },
+            { file: "std-12-eng-2.jpg", en: "Std. 12 English Permission — Page 2", gu: "ધોરણ ૧૨ અંગ્રેજી મંજૂરી — પાના ૨" }
+          ]
+        },
+        {
+          id: "trust-letter",
+          titleEn: "Trust & Institution Letter",
+          titleGu: "ટ્રસ્ટ અને સંસ્થા પત્ર",
+          descEn: "Tribhuvan Education Trust official letter",
+          descGu: "ત્રિભુવન એજ્યુકેશન ટ્રસ્ટ સત્તાવાર પત્ર",
+          files: [
+            { file: "Tribhuvan-trust-letter.jpg", en: "Tribhuvan Trust Letter", gu: "ત્રિભુવન ટ્રસ્ટ પત્ર" }
+          ]
+        }
+      ];
+
+      const ALL_LETTERS = ALBUMS.flatMap(a => a.files);
+
+      const albumsView = document.getElementById("affAlbumsView");
+      const lettersView = document.getElementById("affLettersView");
+      const letterGrid = document.getElementById("affLetterGrid");
+      const activeTitle = document.getElementById("affActiveTitle");
+      const backBtn = document.getElementById("affBackBtn");
+
+      const lb = document.getElementById("lb");
+      const lbImg = document.getElementById("li");
+      const lbCap = document.getElementById("lcap");
+      const lbClose = document.getElementById("lx");
+      const lbPrev = document.getElementById("lpv");
+      const lbNext = document.getElementById("lnx");
+
+      let currentLightboxList = [];
+      let currentLightboxIndex = 0;
+
+      function isGu() {
+        return document.documentElement.lang === "gu";
+      }
+
+      function getCandidatePaths(fileName) {
+        const baseNoExt = fileName.replace(/\.(jpe?g|png|webp)$/i, "");
+        return [...new Set([
+          PERMISSIONS_FOLDER + fileName,
+          PERMISSIONS_FOLDER + baseNoExt + ".jpg",
+          PERMISSIONS_FOLDER + baseNoExt + ".JPG",
+          PERMISSIONS_FOLDER + baseNoExt + ".jpeg",
+          PERMISSIONS_FOLDER + baseNoExt + ".webp",
+          "assets/images/" + fileName
+        ])];
+      }
+
+      function setImageWithFallback(imgEl, fileName) {
+        const candidates = getCandidatePaths(fileName);
+        let attempt = 0;
+        imgEl.src = candidates[0];
+
+        imgEl.addEventListener("error", function handleErr() {
+          attempt += 1;
+          if (attempt < candidates.length) {
+            imgEl.src = candidates[attempt];
+            return;
+          }
+          imgEl.removeEventListener("error", handleErr);
+          const box = document.createElement("div");
+          box.className = "img-fallback";
+          box.innerHTML =
+            "<strong>" + (isGu() ? "ફાઈલ મળી નથી" : "File Not Found") + "</strong>" +
+            "<span>" + PERMISSIONS_FOLDER + fileName + "</span>";
+          imgEl.replaceWith(box);
+        });
+      }
+
+      function renderAlbums() {
+        albumsView.innerHTML = "";
+
+        ALBUMS.forEach(album => {
+          const card = document.createElement("button");
+          card.type = "button";
+          card.className = "album-card";
+
+          const cover = document.createElement("div");
+          cover.className = "album-cover";
+
+          const img = document.createElement("img");
+          img.alt = isGu() ? album.titleGu : album.titleEn;
+          img.loading = "lazy";
+          img.decoding = "async";
+          setImageWithFallback(img, album.files[0].file);
+
+          const badge = document.createElement("span");
+          badge.className = "album-badge";
+          badge.textContent = album.files.length + (album.files.length === 1 ? " Page" : " Pages");
+
+          cover.append(img, badge);
+
+          const info = document.createElement("div");
+          info.className = "album-info";
+          info.innerHTML =
+            "<h3><span class=\"en\">" + album.titleEn + "</span><span class=\"gu\" lang=\"gu\">" + album.titleGu + "</span></h3>" +
+            "<p><span class=\"en\">" + album.descEn + "</span><span class=\"gu\" lang=\"gu\">" + album.descGu + "</span></p>";
+
+          card.append(cover, info);
+          card.addEventListener("click", () => openAlbum(album));
+          albumsView.appendChild(card);
+        });
+
+        const allCard = document.createElement("button");
+        allCard.type = "button";
+        allCard.className = "album-card";
+
+        const allCover = document.createElement("div");
+        allCover.className = "album-cover";
+
+        const allImg = document.createElement("img");
+        allImg.alt = "All Permission Letters";
+        allImg.loading = "lazy";
+        allImg.decoding = "async";
+        setImageWithFallback(allImg, ALL_LETTERS[0].file);
+
+        const allBadge = document.createElement("span");
+        allBadge.className = "album-badge";
+        allBadge.textContent = "All " + ALL_LETTERS.length + " Pages";
+
+        allCover.append(allImg, allBadge);
+
+        const allInfo = document.createElement("div");
+        allInfo.className = "album-info";
+        allInfo.innerHTML =
+          "<h3><span class=\"en\">All Permission Letters</span><span class=\"gu\" lang=\"gu\">બધા મંજૂરી પત્રો</span></h3>" +
+          "<p><span class=\"en\">Browse all " + ALL_LETTERS.length + " permission &amp; recognition pages</span><span class=\"gu\" lang=\"gu\">બધા " + ALL_LETTERS.length + " મંજૂરી અને માન્યતા પાના જુઓ</span></p>";
+
+        allCard.append(allCover, allInfo);
+        allCard.addEventListener("click", () => {
+          openAlbum({
+            titleEn: "All Permission Letters",
+            titleGu: "બધા મંજૂરી પત્રો",
+            files: ALL_LETTERS
+          });
+        });
+
+        albumsView.appendChild(allCard);
+      }
+
+      function openAlbum(album) {
+        activeTitle.innerHTML =
+          "<span class=\"en\">" + album.titleEn + "</span><span class=\"gu\" lang=\"gu\">" + album.titleGu + "</span>";
+        letterGrid.innerHTML = "";
+
+        album.files.forEach((item, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "letter-item";
+
+          const thumb = document.createElement("div");
+          thumb.className = "letter-thumb";
+
+          const img = document.createElement("img");
+          img.alt = isGu() ? item.gu : item.en;
+          img.loading = "lazy";
+          img.decoding = "async";
+          setImageWithFallback(img, item.file);
+
+          thumb.appendChild(img);
+
+          const cap = document.createElement("div");
+          cap.className = "letter-caption";
+          cap.innerHTML =
+            "<span class=\"en\">" + item.en + "</span><span class=\"gu\" lang=\"gu\">" + item.gu + "</span>";
+
+          btn.append(thumb, cap);
+          btn.addEventListener("click", () => openLightbox(album.files, idx));
+          letterGrid.appendChild(btn);
+        });
+
+        albumsView.hidden = true;
+        lettersView.hidden = false;
+        window.scrollTo({ top: document.querySelector(".aff-wrap").offsetTop - 80, behavior: "smooth" });
+      }
+
+      function renderLightboxItem() {
+        const current = currentLightboxList[currentLightboxIndex];
+        if (!current) return;
+        const candidates = getCandidatePaths(current.file);
+        let attempt = 0;
+        lbImg.src = candidates[0];
+        lbImg.onerror = function () {
+          attempt += 1;
+          if (attempt < candidates.length) {
+            lbImg.src = candidates[attempt];
+          } else {
+            lbImg.onerror = null;
+          }
+        };
+        lbImg.alt = isGu() ? current.gu : current.en;
+        lbCap.textContent = (isGu() ? current.gu : current.en) + " (" + (currentLightboxIndex + 1) + "/" + currentLightboxList.length + ")";
+      }
+
+      function openLightbox(list, index) {
+        currentLightboxList = list;
+        currentLightboxIndex = index;
+        renderLightboxItem();
+        if (typeof lb.showModal === "function") {
+          lb.showModal();
+        } else {
+          lb.setAttribute("open", "");
+        }
+      }
+
+      function closeLightbox() {
+        if (typeof lb.close === "function") {
+          lb.close();
+        } else {
+          lb.removeAttribute("open");
+        }
+      }
+
+      backBtn.addEventListener("click", () => {
+        lettersView.hidden = true;
+        albumsView.hidden = false;
+      });
+
+      lbClose.addEventListener("click", closeLightbox);
+      lbPrev.addEventListener("click", () => {
+        if (!currentLightboxList.length) return;
+        currentLightboxIndex = (currentLightboxIndex - 1 + currentLightboxList.length) % currentLightboxList.length;
+        renderLightboxItem();
+      });
+      lbNext.addEventListener("click", () => {
+        if (!currentLightboxList.length) return;
+        currentLightboxIndex = (currentLightboxIndex + 1) % currentLightboxList.length;
+        renderLightboxItem();
+      });
+
+      lb.addEventListener("click", (e) => {
+        if (e.target === lb) closeLightbox();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (!lb.open) return;
+        if (e.key === "ArrowLeft") lbPrev.click();
+        if (e.key === "ArrowRight") lbNext.click();
+        if (e.key === "Escape") closeLightbox();
+      });
+
+      renderAlbums();
+    })();
+  </script>
+</body>
+</html>
