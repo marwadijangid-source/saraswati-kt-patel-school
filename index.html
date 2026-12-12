@@ -6,281 +6,125 @@
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="apple-touch-icon" href="assets/icons/icon-192.png"><link rel="manifest" href="manifest.webmanifest"><link rel="preload" as="image" href="assets/images/NEW LOGO.jpg" fetchpriority="high">
 <link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/responsive.css"><link rel="stylesheet" href="css/animations.css">
 <style>
-  :root {
-    --wx-bg-deep: #070c1d;
-    --wx-bg-mid: #0D1530;
-    --wx-gold: #f6c445;
-    --wx-gold-soft: rgba(246, 196, 69, 0.22);
-    --wx-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  html.wx-locked,
-  body.wx-locked {
-    overflow: hidden !important;
-  }
-  #main.wx-main-prep {
-    transform: scale(0.985);
-    filter: blur(4px);
-    transition: transform 0.9s var(--wx-ease), filter 0.85s var(--wx-ease);
-  }
-  body.wx-opened #main.wx-main-prep {
-    transform: scale(1);
-    filter: blur(0);
-  }
-  .wx-stage {
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    display: grid;
-    place-items: center;
-    padding: 24px;
-    perspective: 1200px;
-    overflow: hidden;
-    pointer-events: auto;
-  }
-  .wx-curtain {
-    position: absolute;
-    left: 0;
-    right: 0;
-    height: 50.5%;
-    background:
-      radial-gradient(circle at 50% 100%, rgba(246, 196, 69, 0.12), transparent 60%),
-      linear-gradient(180deg, var(--wx-bg-deep) 0%, var(--wx-bg-mid) 100%);
-    transition: transform 0.92s var(--wx-ease);
-    will-change: transform;
-  }
-  .wx-curtain--top {
-    top: 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  }
-  .wx-curtain--bottom {
-    bottom: 0;
-    background:
-      radial-gradient(circle at 50% 0%, rgba(246, 196, 69, 0.1), transparent 60%),
-      linear-gradient(180deg, var(--wx-bg-mid) 0%, var(--wx-bg-deep) 100%);
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-  }
-  .wx-stage.is-leaving .wx-curtain--top {
-    transform: translate3d(0, -102%, 0);
-  }
-  .wx-stage.is-leaving .wx-curtain--bottom {
-    transform: translate3d(0, 102%, 0);
-  }
-  .wx-stage.is-leaving .wx-panel {
-    opacity: 0;
-    transform: translate3d(0, -14px, 0) scale(0.96);
-    transition: opacity 0.42s ease, transform 0.55s var(--wx-ease);
-  }
-  .wx-stage.is-done {
-    display: none;
-  }
-  .wx-grid-glow {
-    position: absolute;
-    inset: 0;
-    background-image:
-      linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-    background-size: 48px 48px;
-    mask-image: radial-gradient(circle at center, black 25%, transparent 78%);
-    -webkit-mask-image: radial-gradient(circle at center, black 25%, transparent 78%);
-    pointer-events: none;
-    transition: opacity 0.4s ease;
-  }
-  .wx-stage.is-leaving .wx-grid-glow {
-    opacity: 0;
-  }
-  .wx-panel {
-    --mx: 50%;
-    --my: 50%;
-    --rx: 0deg;
-    --ry: 0deg;
-    position: relative;
-    z-index: 2;
-    width: min(560px, 100%);
-    padding: 38px 32px 32px;
-    border-radius: 26px;
-    text-align: center;
-    color: #fff;
-    background:
-      radial-gradient(420px circle at var(--mx) var(--my), rgba(246, 196, 69, 0.14), transparent 65%),
-      rgba(16, 26, 58, 0.78);
-    border: 1px solid rgba(255, 255, 255, 0.13);
-    box-shadow:
-      0 30px 80px rgba(0, 0, 0, 0.55),
-      inset 0 1px 0 rgba(255, 255, 255, 0.14);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    transform: rotateX(var(--rx)) rotateY(var(--ry));
-    transform-style: preserve-3d;
-    transition: transform 0.18s ease-out, opacity 0.45s ease;
-    animation: wxCardIn 0.8s var(--wx-ease) both;
-  }
-  .wx-emblem-box {
-    position: relative;
-    width: 102px;
-    height: 102px;
-    margin: 0 auto 18px;
-    display: grid;
-    place-items: center;
-  }
-  .wx-ring {
-    position: absolute;
-    inset: -6px;
-    border-radius: 50%;
-    border: 1.5px solid transparent;
-    border-top-color: var(--wx-gold);
-    border-right-color: rgba(246, 196, 69, 0.35);
-    animation: wxSpin 3.6s linear infinite;
-  }
-  .wx-emblem-box img {
-    width: 92px;
-    height: 92px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 2px solid rgba(246, 196, 69, 0.45);
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
-  }
-  .wx-kicker {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 14px;
-    border-radius: 999px;
-    font-size: 0.78rem;
-    font-weight: 600;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: #ffe08a;
-    background: rgba(246, 196, 69, 0.12);
-    border: 1px solid rgba(246, 196, 69, 0.28);
-    margin-bottom: 14px;
-  }
-  .wx-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--wx-gold);
-    box-shadow: 0 0 10px var(--wx-gold);
-  }
-  .wx-heading {
-    margin: 0 0 8px;
-    font-size: clamp(1.55rem, 4.2vw, 2.25rem);
-    line-height: 1.15;
-    font-weight: 700;
-    color: #fff;
-  }
-  .wx-subbrand {
-    margin: 0 0 12px;
-    font-size: 0.98rem;
-    font-weight: 600;
-    color: #ffd76e;
-  }
-  .wx-copy {
-    margin: 0 auto 24px;
-    max-width: 44ch;
-    font-size: 0.94rem;
-    line-height: 1.62;
-    color: rgba(255, 255, 255, 0.78);
-  }
-  .wx-footer-bar {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 14px;
-  }
-  .wx-cta-row {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    flex-wrap: wrap;
-  }
-  .wx-skip-link {
-    background: none;
-    border: 0;
-    color: rgba(255, 255, 255, 0.62);
-    font-size: 0.82rem;
-    cursor: pointer;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    padding: 4px 8px;
-  }
-  .wx-skip-link:hover {
-    color: #fff;
-  }
-  .wx-track {
-    width: min(220px, 70%);
-    height: 3px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.12);
-    overflow: hidden;
-  }
-  .wx-fill {
-    height: 100%;
-    width: 100%;
-    background: linear-gradient(90deg, var(--wx-gold), #fff2c2);
-    transform-origin: left center;
-    transform: scaleX(0);
-    transition: transform 2.6s linear;
-  }
-  .wx-fill.is-running {
-    transform: scaleX(1);
-  }
-  @keyframes wxCardIn {
-    from { opacity: 0; transform: translateY(22px) scale(0.96); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
-  }
-  @keyframes wxSpin {
-    to { transform: rotate(360deg); }
-  }
-  @media (hover: none), (prefers-reduced-motion: reduce) {
-    .wx-panel { transform: none !important; }
-    .wx-ring, .wx-fill { transition: none !important; animation: none !important; }
-  }
+/* ===== PREMIUM WELCOME SPLASH ===== */
+#sp{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Gujarati","Shruti",sans-serif;background:#060a1c}
+#sp .sp-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 30%,#22327a 0%,#0D1530 50%,#050818 100%);animation:spBg 8s ease-in-out infinite alternate}
+#sp .sp-rays{position:absolute;left:50%;top:34%;width:170vmax;height:170vmax;margin:-85vmax 0 0 -85vmax;background:repeating-conic-gradient(from 0deg,rgba(245,184,61,.11) 0deg 5deg,transparent 5deg 15deg);-webkit-mask-image:radial-gradient(circle,#000 0%,transparent 52%);mask-image:radial-gradient(circle,#000 0%,transparent 52%);animation:spRot 50s linear infinite}
+#sp .sp-glow{position:absolute;left:50%;top:34%;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(circle,rgba(245,184,61,.34),transparent 65%);animation:spPulse 3.4s ease-in-out infinite}
+#sp .sp-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(circle at 50% 40%,#000,transparent 70%);mask-image:radial-gradient(circle at 50% 40%,#000,transparent 70%)}
+#sp .sp-corner{position:absolute;width:74px;height:74px;border:2px solid rgba(245,184,61,.55);opacity:0;animation:spFade 1s ease .4s both}
+#sp .sp-corner.c1{top:22px;left:22px;border-right:0;border-bottom:0;border-radius:18px 0 0 0}
+#sp .sp-corner.c2{top:22px;right:22px;border-left:0;border-bottom:0;border-radius:0 18px 0 0}
+#sp .sp-corner.c3{bottom:22px;left:22px;border-right:0;border-top:0;border-radius:0 0 0 18px}
+#sp .sp-corner.c4{bottom:22px;right:22px;border-left:0;border-top:0;border-radius:0 0 18px 0}
+#sp .sp-box{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px;max-width:760px;width:100%}
+#sp .sp-logo{position:relative;width:158px;height:158px;border-radius:50%;padding:6px;background:conic-gradient(from 0deg,#F5B83D,#fff3c4,#c98a12,#fff3c4,#F5B83D);box-shadow:0 0 0 7px rgba(255,255,255,.07),0 24px 64px rgba(0,0,0,.6),0 0 90px rgba(245,184,61,.5);animation:spIn 1.2s cubic-bezier(.2,1.15,.3,1) both,spFloat 4.5s ease-in-out 1.2s infinite}
+#sp .sp-logo img{width:100%;height:100%;border-radius:50%;object-fit:cover;background:#fff;display:block;animation:spFlip 1.5s cubic-bezier(.2,.8,.2,1) both}
+#sp .sp-ring{position:absolute;inset:-20px;border-radius:50%;border:2px dashed rgba(245,184,61,.6);animation:spRot 16s linear infinite}
+#sp .sp-ring.r2{inset:-40px;border:1px solid rgba(255,255,255,.2);animation-direction:reverse;animation-duration:26s}
+#sp .sp-ring.r3{inset:-60px;border:1px dotted rgba(245,184,61,.35);animation-duration:40s}
+#sp .sp-badge{margin-top:62px;padding:7px 18px;border-radius:999px;font-size:13px;letter-spacing:.06em;color:#ffd56b;background:rgba(245,184,61,.12);border:1px solid rgba(245,184,61,.4);opacity:0;animation:spUp .8s ease .8s both}
+#sp .sp-hi{margin-top:18px;font-size:15px;letter-spacing:.38em;color:#F5B83D;font-weight:600;opacity:0;animation:spUp .8s ease 1s both}
+#sp .sp-wel{margin:8px 0 4px;font-size:clamp(46px,11vw,96px);font-weight:800;line-height:1.08;letter-spacing:-.015em;background:linear-gradient(100deg,#fff 0%,#fff 35%,#ffe29a 48%,#F5B83D 52%,#fff 65%,#fff 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;opacity:0;animation:spUp .95s cubic-bezier(.2,.9,.3,1) 1.2s both,spShine 3.2s ease 2.3s infinite}
+#sp .sp-to{font-size:clamp(15px,2.6vw,20px);color:rgba(255,255,255,.78);opacity:0;animation:spUp .8s ease 1.5s both}
+#sp .sp-name{margin-top:4px;font-size:clamp(22px,4.4vw,38px);font-weight:700;opacity:0;animation:spUp .9s ease 1.7s both}
+#sp .sp-name b{color:#F5B83D;font-weight:800}
+#sp .sp-line{width:0;height:3px;margin:20px auto 16px;border-radius:3px;background:linear-gradient(90deg,transparent,#F5B83D,transparent);animation:spLine 1s ease 1.95s forwards}
+#sp .sp-tag{max-width:560px;font-size:clamp(14px,2.4vw,18px);line-height:1.6;color:rgba(255,255,255,.82);opacity:0;animation:spUp .9s ease 2.1s both}
+#sp .sp-meta{margin-top:8px;font-size:13px;color:rgba(255,255,255,.55);opacity:0;animation:spUp .9s ease 2.3s both}
+#sp .sp-act{margin-top:30px;display:flex;flex-direction:column;align-items:center;gap:16px;opacity:0;animation:spUp .8s ease 2.5s both}
+#sp .sp-enter{position:relative;overflow:hidden;border:0;cursor:pointer;padding:15px 38px;border-radius:999px;font-size:16px;font-weight:700;color:#0D1530;background:linear-gradient(135deg,#F5B83D,#ffe08a);box-shadow:0 10px 30px rgba(245,184,61,.4);transition:transform .25s,box-shadow .25s;font-family:inherit}
+#sp .sp-enter:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 16px 40px rgba(245,184,61,.6)}
+#sp .sp-enter:focus-visible,#sp .sp-skip:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#sp .sp-enter::after{content:"";position:absolute;top:0;left:-70%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg);animation:spSweep 2.6s ease-in-out 3s infinite}
+#sp .sp-bar{width:min(300px,70vw);height:5px;border-radius:5px;background:rgba(255,255,255,.14);overflow:hidden}
+#sp .sp-bar i{display:block;height:100%;width:0;border-radius:5px;background:linear-gradient(90deg,#F5B83D,#fff3c4);animation:spBar 3.2s cubic-bezier(.4,0,.2,1) 2.5s forwards}
+#sp .sp-skip{position:absolute;right:20px;top:20px;z-index:3;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:9px 18px;font-size:13px;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-family:inherit;transition:background .25s,color .25s}
+#sp .sp-skip:hover{background:#F5B83D;color:#0D1530;border-color:#F5B83D}
+#sp .sp-p{position:absolute;bottom:-20px;border-radius:50%;background:#F5B83D;opacity:0;animation:spRise linear infinite;z-index:1}
+#sp .sp-en{display:inline}#sp .sp-gu{display:none}
+html[lang="gu"] #sp .sp-en{display:none}html[lang="gu"] #sp .sp-gu{display:inline}
+/* Exit: do pardon ki tarah khulta hai */
+#sp .sp-door{position:absolute;top:0;bottom:0;width:50.5%;z-index:5;background:linear-gradient(160deg,#101b4a,#060a1c);transform:translateX(0);transition:transform 1s cubic-bezier(.77,0,.18,1);pointer-events:none;display:none}
+#sp .sp-door.l{left:0;border-right:2px solid #F5B83D}
+#sp .sp-door.r{right:0;border-left:2px solid #F5B83D}
+#sp.sp-out{pointer-events:none}
+#sp.sp-out .sp-door{display:block;transform:translateX(0);animation:none}
+#sp.sp-out .sp-box,#sp.sp-out .sp-bg,#sp.sp-out .sp-rays,#sp.sp-out .sp-glow,#sp.sp-out .sp-grid,#sp.sp-out .sp-corner,#sp.sp-out .sp-skip,#sp.sp-out .sp-p{opacity:0!important;transition:opacity .35s ease}
+#sp.sp-out.sp-open .sp-door.l{transform:translateX(-101%)}
+#sp.sp-out.sp-open .sp-door.r{transform:translateX(101%)}
+@keyframes spRot{to{transform:rotate(360deg)}}
+@keyframes spPulse{50%{transform:scale(1.18);opacity:.7}}
+@keyframes spBg{from{filter:hue-rotate(0)}to{filter:hue-rotate(14deg)}}
+@keyframes spIn{from{transform:scale(.15) rotate(-200deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes spFlip{from{transform:rotateY(540deg)}to{transform:rotateY(0)}}
+@keyframes spFloat{50%{transform:translateY(-10px)}}
+@keyframes spUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes spFade{from{opacity:0}to{opacity:1}}
+@keyframes spLine{to{width:min(280px,62vw)}}
+@keyframes spBar{to{width:100%}}
+@keyframes spShine{0%{background-position:150% 0}100%{background-position:-100% 0}}
+@keyframes spSweep{0%{left:-70%}60%,100%{left:140%}}
+@keyframes spRise{0%{transform:translateY(0) scale(.4);opacity:0}15%{opacity:.9}100%{transform:translateY(-112vh) scale(1.4);opacity:0}}
+@media(max-width:560px){#sp .sp-logo{width:128px;height:128px}#sp .sp-badge{margin-top:54px}#sp .sp-corner{width:44px;height:44px}#sp .sp-ring.r3{display:none}}
+@media(prefers-reduced-motion:reduce){#sp *{animation-duration:.01s!important;animation-delay:0s!important}#sp .sp-door{transition-duration:.01s}}
+body.sp-lock{overflow:hidden}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["EducationalOrganization", "School"], "@id": "https://saraswati-ktpatelschool.com/#school", "name": "Saraswati & K.T. Patel School", "url": "https://saraswati-ktpatelschool.com/", "inLanguage": ["en", "gu"], "logo": "https://saraswati-ktpatelschool.com/assets/images/NEW LOGO.jpg", "image": "https://saraswati-ktpatelschool.com/assets/images/building.webp", "telephone": ["+916359343434", "+916359818181"], "email": ["saraswatividhyalaya2412@gmail.com", "ktpatelengmedschool2012@gmail.com"], "address": {"@type": "PostalAddress", "streetAddress": "10, Ranchhodray Nagar, Near Uma Tenament, Near Talav, Jagatpur Road, Chandlodiya", "addressLocality": "Ahmedabad", "addressRegion": "Gujarat", "postalCode": "382481", "addressCountry": "IN"}, "sameAs": ["https://www.facebook.com/SaraswatiKtpatelschool", "https://www.instagram.com/saraswati_ktpatelschool/", "https://www.youtube.com/c/KTPATELENGLISHSCHOOL"]}, {"@type": "WebSite", "@id": "https://saraswati-ktpatelschool.com/#website", "url": "https://saraswati-ktpatelschool.com/", "name": "Saraswati & K.T. Patel School", "inLanguage": ["en", "gu"]}]}</script></head><body>
-<div class="wx-stage" id="wxStage" role="dialog" aria-modal="true" aria-labelledby="wxTitle">
-  <div class="wx-curtain wx-curtain--top" aria-hidden="true"></div>
-  <div class="wx-curtain wx-curtain--bottom" aria-hidden="true"></div>
-  <div class="wx-grid-glow" aria-hidden="true"></div>
-  <div class="wx-panel" id="wxPanel">
-    <div class="wx-emblem-box">
-      <div class="wx-ring" aria-hidden="true"></div>
-      <img src="assets/images/NEW LOGO.jpg" width="92" height="92" alt="Saraswati &amp; K.T. Patel School logo">
-    </div>
-    <div class="wx-kicker">
-      <span class="wx-dot" aria-hidden="true"></span>
-      <span class="en">Est. 30 Years · Chandlodiya, Ahmedabad</span>
-      <span class="gu" lang="gu">૩૦ વર્ષની સેવા · ચાંદલોડિયા, અમદાવાદ</span>
-    </div>
-    <h2 class="wx-heading" id="wxTitle">
-      <span class="en">Welcome to Our Website</span>
-      <span class="gu" lang="gu">અમારી વેબસાઇટમાં આપનું સ્વાગત છે</span>
-    </h2>
-    <p class="wx-subbrand">
-      <span class="en">Saraswati &amp; K.T. Patel School</span>
-      <span class="gu" lang="gu">સરસ્વતી વિદ્યાલય &amp; કે.ટી. પટેલ સ્કૂલ</span>
-    </p>
-    <p class="wx-copy">
-      <span class="en">Holistic learning from Nursery to Std 12 Commerce in English &amp; Gujarati Medium.</span>
-      <span class="gu" lang="gu">નર્સરી થી ધોરણ ૧૨ કોમર્સ સુધી અંગ્રેજી અને ગુજરાતી માધ્યમમાં સર્વાંગી શિક્ષણ.</span>
-    </p>
-    <div class="wx-footer-bar">
-      <div class="wx-cta-row">
-        <button type="button" class="btn" id="wxEnterBtn">
-          <span class="en">Explore Campus</span>
-          <span class="gu" lang="gu">વેબસાઇટ ખોલો</span>
-        </button>
-        <button type="button" class="wx-skip-link" id="wxSkipBtn">
-          <span class="en">Skip intro</span>
-          <span class="gu" lang="gu">છોડો</span>
-        </button>
-      </div>
-      <div class="wx-track" aria-hidden="true">
-        <div class="wx-fill" id="wxFill"></div>
-      </div>
+<!-- ===== PREMIUM WELCOME SPLASH ===== -->
+<div id="sp" role="dialog" aria-modal="true" aria-label="Welcome">
+  <div class="sp-bg"></div><div class="sp-grid"></div><div class="sp-rays"></div><div class="sp-glow"></div>
+  <i class="sp-corner c1"></i><i class="sp-corner c2"></i><i class="sp-corner c3"></i><i class="sp-corner c4"></i>
+  <button class="sp-skip" id="spSkip" type="button"><span class="sp-en">Skip ›</span><span class="sp-gu">છોડો ›</span></button>
+  <div class="sp-box">
+    <div class="sp-logo"><span class="sp-ring"></span><span class="sp-ring r2"></span><span class="sp-ring r3"></span><img src="assets/images/NEW LOGO.jpg" width="158" height="158" alt="Saraswati &amp; K.T. Patel School logo"></div>
+    <div class="sp-badge"><span class="sp-en">✦ 30 Years of Quality Education ✦</span><span class="sp-gu">✦ ૩૦ વર્ષની ગુણવત્તાસભર સેવા ✦</span></div>
+    <div class="sp-hi"><span class="sp-en">NAMASTE</span><span class="sp-gu">નમસ્તે</span></div>
+    <h1 class="sp-wel"><span class="sp-en">Welcome</span><span class="sp-gu">સ્વાગત છે</span></h1>
+    <div class="sp-to"><span class="sp-en">to our official website</span><span class="sp-gu">અમારી સત્તાવાર વેબસાઇટમાં</span></div>
+    <div class="sp-name"><span class="sp-en"><b>Saraswati &amp; K.T. Patel School</b></span><span class="sp-gu"><b>સરસ્વતી અને કે.ટી. પટેલ સ્કૂલ</b></span></div>
+    <div class="sp-line"></div>
+    <p class="sp-tag"><span class="sp-en">Building Knowledge. Inspiring Futures.</span><span class="sp-gu">જ્ઞાનનું નિર્માણ. ભવિષ્યને પ્રેરણા.</span></p>
+    <div class="sp-meta"><span class="sp-en">Chandlodiya, Ahmedabad · Nursery to Std 12 Commerce</span><span class="sp-gu">ચાંદલોડિયા, અમદાવાદ · નર્સરીથી ધોરણ ૧૨ કોમર્સ</span></div>
+    <div class="sp-act">
+      <button class="sp-enter" id="spEnter" type="button"><span class="sp-en">Enter Website</span><span class="sp-gu">વેબસાઇટ ખોલો</span></button>
+      <div class="sp-bar" aria-hidden="true"><i></i></div>
     </div>
   </div>
+  <div class="sp-door l"></div><div class="sp-door r"></div>
 </div>
+<script>
+(function(){
+  var sp=document.getElementById('sp');if(!sp)return;
+  var seen=false;try{seen=sessionStorage.getItem('spSeen')==='1'}catch(e){}
+  if(seen){sp.parentNode.removeChild(sp);return}
+  document.body.classList.add('sp-lock');
+  for(var i=0;i<30;i++){
+    var p=document.createElement('i');p.className='sp-p';
+    p.style.left=(Math.random()*100)+'%';
+    var s=3+Math.random()*8;p.style.width=p.style.height=s+'px';
+    p.style.animationDuration=(4+Math.random()*6)+'s';
+    p.style.animationDelay=(Math.random()*5)+'s';
+    if(i%3===0)p.style.background='#fff';
+    sp.appendChild(p);
+  }
+  var done=false;
+  function closeSp(){
+    if(done)return;done=true;
+    try{sessionStorage.setItem('spSeen','1')}catch(e){}
+    sp.classList.add('sp-out');
+    void sp.offsetWidth;
+    setTimeout(function(){sp.classList.add('sp-open')},380);
+    document.body.classList.remove('sp-lock');
+    setTimeout(function(){if(sp.parentNode)sp.parentNode.removeChild(sp)},1600);
+  }
+  document.getElementById('spSkip').addEventListener('click',closeSp);
+  document.getElementById('spEnter').addEventListener('click',closeSp);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'||e.key==='Enter')closeSp()});
+  setTimeout(closeSp,6200);
+})();
+</script>
+<!-- ===== WELCOME SPLASH END ===== -->
 <a class="skip" href="#main">Skip to content</a><div class="prog" id="prog"></div>
 <div class="ann" id="ann" hidden><p id="annt"></p></div>
 <div class="hd"><div class="wrap hdi"><a class="brand" href="index.html"><img src="assets/images/NEW LOGO.jpg" width="52" height="52" alt="Saraswati &amp; K.T. Patel School logo"><span>Saraswati &amp; K.T. Patel School<small><span class="en">Chandlodiya, Ahmedabad</span><span class="gu" lang="gu">ચાંદલોડિયા, અમદાવાદ</span></small></span></a>
@@ -301,152 +145,6 @@
 <footer class="ft"><div class="wrap"><div class="fg"><div><a class="brand" href="index.html"><img src="assets/images/NEW LOGO.jpg" width="52" height="52" alt="" loading="lazy"><span>Saraswati &amp; K.T. Patel School</span></a><p><span class="en">Nursery to Standard 12 (Commerce) · English &amp; Gujarati medium</span><span class="gu" lang="gu">નર્સરીથી ધોરણ ૧૨ (કોમર્સ) · અંગ્રેજી અને ગુજરાતી માધ્યમ</span></p><div class="socs"><a class="soc" href="https://www.facebook.com/SaraswatiKtpatelschool" target="_blank" rel="noopener noreferrer" aria-label="Facebook (opens in a new tab)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 8h3V4.5h-3A4.5 4.5 0 0 0 9.5 9v2H7v3.5h2.5V21H13v-6.5h3l.5-3.5H13V9.5c0-.8.4-1.5 1-1.5z"/></svg></a><a class="soc" href="https://www.instagram.com/saraswati_ktpatelschool/" target="_blank" rel="noopener noreferrer" aria-label="Instagram (opens in a new tab)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6"/></svg></a><a class="soc" href="https://www.youtube.com/c/KTPATELENGLISHSCHOOL" target="_blank" rel="noopener noreferrer" aria-label="YouTube (opens in a new tab)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.5v5l4.5-2.5z"/></svg></a></div></div><div><h3><span class="en">Saraswati Vidhyalaya</span><span class="gu" lang="gu">સરસ્વતી વિદ્યાલય</span></h3><p><span class="en">10, Ranchhodray Nagar, Near Uma Tenament, Near Talav, Jagatpur Road, Chandlodiya, Ahmedabad – 382481, Gujarat, India</span><span class="gu" lang="gu">૧૦, રણછોડરાય નગર, ઉમા ટેનામેન્ટ પાસે, તળાવ પાસે, જગતપુર રોડ, ચાંદલોડિયા, અમદાવાદ – ૩૮૨૪૮૧, ગુજરાત, ભારત</span></p><p><a href="tel:+916359343434">+91 63593 43434</a><br><a href="mailto:saraswatividhyalaya2412@gmail.com">saraswatividhyalaya2412@gmail.com</a></p><p><span class="en">Emergency</span><span class="gu" lang="gu">કટોકટી</span>: <a href="tel:+919924262598">+91 99242 62598</a></p></div><div><h3><span class="en">K.T. Patel School</span><span class="gu" lang="gu">કે.ટી. પટેલ સ્કૂલ</span></h3><p><span class="en">10, Ranchhodray Nagar, Near Uma Tenament, Near Talav, Jagatpur Road, Chandlodiya, Ahmedabad – 382481, Gujarat, India</span><span class="gu" lang="gu">૧૦, રણછોડરાય નગર, ઉમા ટેનામેન્ટ પાસે, તળાવ પાસે, જગતપુર રોડ, ચાંદલોડિયા, અમદાવાદ – ૩૮૨૪૮૧, ગુજરાત, ભારત</span></p><p><a href="tel:+916359818181">+91 63598 18181</a><br><a href="mailto:ktpatelengmedschool2012@gmail.com">ktpatelengmedschool2012@gmail.com</a></p><p><span class="en">Emergency</span><span class="gu" lang="gu">કટોકટી</span>: <a href="tel:+919924262598">+91 99242 62598</a></p></div><div><h3><span class="en">Quick links</span><span class="gu" lang="gu">ઝડપી લિંક્સ</span></h3><ul class="pl"><li><a href="about.html"><span class="en">About Us</span><span class="gu" lang="gu">અમારા વિશે</span></a></li><li><a href="academics.html"><span class="en">Academics</span><span class="gu" lang="gu">અભ્યાસ</span></a></li><li><a href="admissions.html"><span class="en">Admissions</span><span class="gu" lang="gu">પ્રવેશ</span></a></li><li><a href="gallery.html"><span class="en">Gallery</span><span class="gu" lang="gu">ગેલેરી</span></a></li><li><a href="affiliation.html"><span class="en">Affiliation</span><span class="gu" lang="gu">માન્યતા પત્રો</span></a></li><li><a href="contact.html"><span class="en">Contact Us</span><span class="gu" lang="gu">સંપર્ક</span></a></li><li><a href="rules.html"><span class="en">Rules & Regulations</span><span class="gu" lang="gu">નિયમો</span></a></li></ul></div></div><p class="cp">© <span id="yr">2026 - 27</span> Saraswati &amp; K.T. Patel School. <span class="en">All rights reserved.</span><span class="gu" lang="gu">સર્વ હક્ક સુરક્ષિત.</span><br>Created by Amitbhai D. suthar ( STD 12 com. G.M )</p></div></footer>
 <a class="wfab" href="https://wa.me/916359343434?text=Hello%2C%20I%20would%20like%20to%20know%20more%20about%20Saraswati%20%26%20K.T.%20Patel%20School." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp (opens in a new tab)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.6-4.7A8.5 8.5 0 1 1 8 19.5L3 21z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2z"/></svg></a><button class="top" id="top" aria-label="Back to top" hidden>↑</button>
 <script src="js/main.js" defer></script><script src="js/navigation.js" defer></script>
-<script>
-(function() {
-  var FORCE_SHOW_EVERY_LOAD = true; // Testing ke liye true; live me session-based rakhna ho toh false kar dein
-  var AUTO_DISMISS_MS = 2600;
-  var STORAGE_KEY = 'sktp_welcome_seen_v1';
-
-  var stage = document.getElementById('wxStage');
-  var panel = document.getElementById('wxPanel');
-  var fill = document.getElementById('wxFill');
-  var enterBtn = document.getElementById('wxEnterBtn');
-  var skipBtn = document.getElementById('wxSkipBtn');
-  var mainEl = document.getElementById('main');
-
-  if (!stage) return;
-
-  var alreadySeen = false;
-  try {
-    alreadySeen = !FORCE_SHOW_EVERY_LOAD && sessionStorage.getItem(STORAGE_KEY) === '1';
-  } catch (err) {}
-
-  var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  if (alreadySeen) {
-    stage.classList.add('is-done');
-    return;
-  }
-
-  var isClosing = false;
-  var autoTimer = null;
-  var cleanupTimer = null;
-  var rafId = null;
-
-  document.documentElement.classList.add('wx-locked');
-  document.body.classList.add('wx-locked');
-  if (mainEl) mainEl.classList.add('wx-main-prep');
-
-  requestAnimationFrame(function() {
-    requestAnimationFrame(function() {
-      if (fill) fill.classList.add('is-running');
-    });
-  });
-
-  function unlockPage() {
-    document.documentElement.classList.remove('wx-locked');
-    document.body.classList.remove('wx-locked');
-    document.body.classList.add('wx-opened');
-    if (mainEl) mainEl.classList.remove('wx-main-prep');
-  }
-
-  function finishWelcome() {
-    if (isClosing) return;
-    isClosing = true;
-
-    if (autoTimer) {
-      clearTimeout(autoTimer);
-      autoTimer = null;
-    }
-    if (rafId) {
-      cancelAnimationFrame(rafId);
-      rafId = null;
-    }
-    try {
-      sessionStorage.setItem(STORAGE_KEY, '1');
-    } catch (err) {}
-
-    window.removeEventListener('keydown', onKeyDown);
-    window.removeEventListener('wheel', onIntentDismiss);
-
-    if (prefersReduced) {
-      unlockPage();
-      stage.classList.add('is-done');
-      return;
-    }
-
-    stage.classList.add('is-leaving');
-    // Curtain open hone ke beech me hi page unlock taaki split reveal smooth lage
-    setTimeout(unlockPage, 220);
-
-    cleanupTimer = setTimeout(function() {
-      stage.classList.add('is-done');
-    }, 960);
-  }
-
-  function onKeyDown(e) {
-    if (e.key === 'Escape' || e.key === 'Enter') {
-      e.preventDefault();
-      finishWelcome();
-    }
-  }
-
-  function onIntentDismiss(e) {
-    if (Math.abs(e.deltaY || 0) > 24) {
-      finishWelcome();
-    }
-  }
-
-  // Interactive 3D tilt + spotlight (requestAnimationFrame throttled)
-  var canTilt = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches && !prefersReduced;
-  var targetRx = 0, targetRy = 0, targetMx = 50, targetMy = 50;
-  var curRx = 0, curRy = 0, curMx = 50, curMy = 50;
-
-  function updateTiltFrame() {
-    if (isClosing || !panel) return;
-    curRx += (targetRx - curRx) * 0.14;
-    curRy += (targetRy - curRy) * 0.14;
-    curMx += (targetMx - curMx) * 0.16;
-    curMy += (targetMy - curMy) * 0.16;
-
-    panel.style.setProperty('--rx', curRx.toFixed(2) + 'deg');
-    panel.style.setProperty('--ry', curRy.toFixed(2) + 'deg');
-    panel.style.setProperty('--mx', curMx.toFixed(1) + '%');
-    panel.style.setProperty('--my', curMy.toFixed(1) + '%');
-
-    rafId = requestAnimationFrame(updateTiltFrame);
-  }
-
-  if (canTilt && panel) {
-    stage.addEventListener('pointermove', function(e) {
-      if (isClosing) return;
-      var rect = panel.getBoundingClientRect();
-      var relX = (e.clientX - rect.left) / Math.max(rect.width, 1);
-      var relY = (e.clientY - rect.top) / Math.max(rect.height, 1);
-      targetMx = Math.max(0, Math.min(100, relX * 100));
-      targetMy = Math.max(0, Math.min(100, relY * 100));
-      targetRy = ((relX - 0.5) * 8);
-      targetRx = -((relY - 0.5) * 7);
-    }, { passive: true });
-
-    stage.addEventListener('pointerleave', function() {
-      targetRx = 0;
-      targetRy = 0;
-      targetMx = 50;
-      targetMy = 50;
-    });
-
-    rafId = requestAnimationFrame(updateTiltFrame);
-  }
-
-  if (enterBtn) enterBtn.addEventListener('click', finishWelcome);
-  if (skipBtn) skipBtn.addEventListener('click', finishWelcome);
-  window.addEventListener('keydown', onKeyDown);
-  window.addEventListener('wheel', onIntentDismiss, { passive: true });
-
-  autoTimer = setTimeout(finishWelcome, AUTO_DISMISS_MS);
-})();
-</script>
 <script>
 (function(){
   var dd = document.getElementById('schoolDropdown');
