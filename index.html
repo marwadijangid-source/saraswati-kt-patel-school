@@ -25,23 +25,26 @@
 #sp .sp-bk{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,224,150,.6),rgba(255,200,90,.14) 60%,transparent 70%);mix-blend-mode:screen;opacity:0;animation:spBk linear infinite}
 #sp .sp-vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(0,0,0,.72) 100%);pointer-events:none}
 #sp .sp-grain{position:absolute;inset:-10%;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");opacity:.11;mix-blend-mode:overlay;pointer-events:none;animation:spGrain .9s steps(1) infinite}
-#sp .sp-stage{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:0 max(24px,8vw) calc(var(--bar) + clamp(22px,calc(var(--u)*5),64px))}
-#sp .sp-medal{position:relative;width:clamp(104px,13vw,148px);aspect-ratio:1;margin-bottom:clamp(14px,calc(var(--u)*3),34px);opacity:0;animation:spMedal 1.2s cubic-bezier(.2,.9,.2,1) 1.5s forwards}
+/* stage: content hamesha bars ke beech me, JS --fit se scale karke fit karta hai */
+#sp .sp-stage{position:absolute;inset:0;display:flex;justify-content:flex-start;align-items:flex-end;padding:calc(var(--bar) + 10px) max(24px,8vw,env(safe-area-inset-right)) calc(var(--bar) + clamp(18px,calc(var(--u)*5),56px)) max(24px,8vw,env(safe-area-inset-left))}
+#sp .sp-in{display:flex;flex-direction:column;align-items:flex-start;max-width:100%;transform:scale(var(--fit,1));transform-origin:left bottom}
+#sp .sp-medal{position:relative;flex:none;width:clamp(84px,min(13vw,calc(var(--u)*20)),148px);aspect-ratio:1;margin-bottom:clamp(12px,calc(var(--u)*3),34px);opacity:0;animation:spMedal 1.2s cubic-bezier(.2,.9,.2,1) 1.5s forwards}
 #sp .sp-medal svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
 #sp .sp-medal circle{fill:none}
 #sp .sp-medal .g{stroke:url(#spGold);stroke-width:1;stroke-dasharray:1;stroke-dashoffset:1;animation:spDraw 1.8s cubic-bezier(.6,0,.2,1) 1.2s forwards}
 #sp .sp-medal .h{stroke:rgba(255,255,255,.24);stroke-width:.5}
 #sp .sp-medal img{position:absolute;inset:12%;width:76%;height:76%;border-radius:50%;object-fit:cover;background:#fff;box-shadow:0 12px 40px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.35),0 0 60px rgba(245,184,61,.3)}
-#sp .sp-h{margin:0;font-family:"Cormorant Garamond","Playfair Display",Georgia,"Times New Roman",serif;font-style:italic;font-weight:600;font-size:clamp(60px,12.5vw,168px);line-height:.95;letter-spacing:-.02em;color:#fff;text-shadow:0 6px 40px rgba(0,0,0,.45)}
-html[lang="gu"] #sp .sp-h{font-family:"Noto Serif Gujarati","Shruti",serif;font-style:normal;font-weight:700;line-height:1.25;font-size:clamp(46px,9.5vw,124px);letter-spacing:0}
+#sp .sp-h{margin:0;font-family:"Cormorant Garamond","Playfair Display",Georgia,"Times New Roman",serif;font-style:italic;font-weight:600;font-size:clamp(56px,min(12.5vw,calc(var(--u)*22)),168px);line-height:.95;letter-spacing:-.02em;color:#fff;text-shadow:0 6px 40px rgba(0,0,0,.45)}
+html[lang="gu"] #sp .sp-h{font-family:"Noto Serif Gujarati","Shruti",serif;font-style:normal;font-weight:700;line-height:1.25;font-size:clamp(44px,min(9.5vw,calc(var(--u)*17)),124px);letter-spacing:0}
 #sp .sw{display:inline-block;overflow:hidden;vertical-align:top;padding:.04em .14em .14em 0}
+html[lang="gu"] #sp .sw{padding-top:.14em}
 #sp .sw>span{display:inline-block;transform:translateY(112%);animation:spWord 1.2s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(1.95s + var(--i,0)*.16s)}
-#sp .sp-nm{margin:clamp(8px,calc(var(--u)*2),22px) 0 0;font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:clamp(22px,3.2vw,40px);line-height:1.2;color:#fff;opacity:0;animation:spUp 1s cubic-bezier(.16,1,.3,1) 2.75s both}
-html[lang="gu"] #sp .sp-nm{font-family:"Noto Serif Gujarati",serif;font-size:clamp(20px,2.8vw,34px);line-height:1.4}
-#sp .sp-ct{margin:10px 0 0;max-width:34em;font-size:clamp(13px,1.5vw,16px);line-height:1.65;color:rgba(255,255,255,.74);opacity:0;animation:spUp 1s ease 3.1s both}
-#sp .sp-go{margin-top:clamp(16px,calc(var(--u)*3.4),38px);display:inline-flex;align-items:center;gap:14px;padding:8px 10px 8px 26px;border-radius:999px;border:1px solid rgba(245,184,61,.6);background:rgba(255,255,255,.07);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff;font-family:inherit;font-size:15px;font-weight:600;line-height:1;cursor:pointer;opacity:0;animation:spUp .9s ease 3.5s both;transition:background .3s,color .3s,transform .3s}
+#sp .sp-nm{margin:clamp(8px,calc(var(--u)*2),22px) 0 0;font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:clamp(20px,min(3.2vw,calc(var(--u)*6)),40px);line-height:1.2;color:#fff;opacity:0;animation:spUp 1s cubic-bezier(.16,1,.3,1) 2.75s both}
+html[lang="gu"] #sp .sp-nm{font-family:"Noto Serif Gujarati",serif;font-size:clamp(18px,min(2.8vw,calc(var(--u)*5)),34px);line-height:1.4}
+#sp .sp-ct{margin:10px 0 0;max-width:34em;font-size:clamp(13px,1.5vw,16px);line-height:1.65;color:rgba(255,255,255,.76);opacity:0;animation:spUp 1s ease 3.1s both}
+#sp .sp-go{margin-top:clamp(16px,calc(var(--u)*3.4),38px);display:inline-flex;align-items:center;gap:14px;padding:8px 10px 8px 26px;border-radius:999px;border:1px solid rgba(245,184,61,.6);background:rgba(255,255,255,.07);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff;font-family:inherit;font-size:15px;font-weight:600;line-height:1;cursor:pointer;opacity:0;animation:spUp .9s ease 3.5s both;transition:background .3s,color .3s,transform .3s;max-width:100%}
 #sp .sp-go:hover{background:#F5B83D;color:#0D1530;transform:translateY(-2px)}
-#sp .sp-go svg{width:38px;height:38px;display:block}
+#sp .sp-go svg{width:38px;height:38px;display:block;flex:none}
 #sp .sp-go .t{fill:none;stroke:rgba(255,255,255,.28);stroke-width:2.5}
 #sp .sp-go .f{fill:none;stroke:#F5B83D;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:spCount 3.4s linear 3.8s forwards}
 #sp .sp-go:hover .f{stroke:#0D1530}
@@ -50,7 +53,7 @@ html[lang="gu"] #sp .sp-nm{font-family:"Noto Serif Gujarati",serif;font-size:cla
 #sp .sp-lid{position:absolute;left:0;right:0;z-index:6;height:calc(var(--u)*50.5);background:#000;animation:spLid 1.9s cubic-bezier(.76,0,.2,1) .3s forwards}
 #sp .sp-lid.t{top:0}
 #sp .sp-lid.b{bottom:0}
-#sp .sp-skip{position:absolute;z-index:12;top:max(6px,calc(var(--bar)/2 - 17px));right:max(18px,4vw);padding:8px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.06);color:#fff;font-family:inherit;font-size:13px;cursor:pointer;opacity:0;animation:spFade .8s ease 1s both;transition:background .25s,color .25s}
+#sp .sp-skip{position:absolute;z-index:12;top:max(6px,calc(var(--bar)/2 - 17px));right:max(18px,4vw,env(safe-area-inset-right));padding:8px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.06);color:#fff;font-family:inherit;font-size:13px;cursor:pointer;opacity:0;animation:spFade .8s ease 1s both;transition:background .25s,color .25s}
 #sp .sp-skip:hover{background:#F5B83D;color:#0D1530;border-color:#F5B83D}
 #sp .sp-flash{position:absolute;inset:0;z-index:20;background:radial-gradient(circle at 30% 62%,rgba(255,236,190,.96),rgba(245,184,61,.5) 40%,transparent 70%);opacity:0;pointer-events:none}
 #sp.go{pointer-events:none;opacity:0;transition:opacity .9s ease .35s}
@@ -72,52 +75,59 @@ body.sp-lock{overflow:hidden}
 @keyframes spBk{0%{transform:translate3d(0,30px,0) scale(.8);opacity:0}20%{opacity:var(--o,.5)}80%{opacity:var(--o,.5)}100%{transform:translate3d(var(--dx,20px),-120px,0) scale(1.15);opacity:0}}
 @keyframes spGrain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-2%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
 @keyframes spFlash{0%{opacity:0}30%{opacity:.8}100%{opacity:0}}
-@media(max-width:700px){#sp .sp-grade{background:linear-gradient(0deg,rgba(4,7,20,.96) 0%,rgba(4,7,20,.8) 45%,rgba(4,7,20,.25) 100%),radial-gradient(ellipse at 85% 8%,rgba(245,184,61,.25),transparent 55%)}#sp .sp-img{object-position:58% 45%}}
-@media(max-height:620px){#sp .sp-medal{width:84px;margin-bottom:12px}#sp .sp-h{font-size:clamp(44px,9vw,88px)}#sp .sp-ct{display:none}}
-@media(prefers-reduced-motion:reduce){#sp *{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}#sp .sp-bk,#sp .sp-grain{display:none}}
-
-/* ===== MOBILE FIT ===== */
-html[lang="gu"] #sp .sw{padding-top:.14em}
-#sp .sp-go{max-width:100%}
-@media(max-width:700px){
+@media(max-height:520px){#sp .sp-ct{display:none}}
+/* ===== MOBILE / PORTRAIT: center layout ===== */
+@media(max-width:700px),(orientation:portrait) and (max-width:1100px){
 #sp{--bar:calc(var(--u)*6)}
-#sp .sp-stage{padding-left:max(22px,env(safe-area-inset-left));padding-right:max(22px,env(safe-area-inset-right))}
-#sp .sp-h{font-size:clamp(52px,17vw,96px)}
-html[lang="gu"] #sp .sp-h{font-size:clamp(42px,13.5vw,84px)}
-#sp .sp-nm{font-size:clamp(20px,6vw,30px)}
-html[lang="gu"] #sp .sp-nm{font-size:clamp(18px,5.2vw,26px)}
-#sp .sp-ct{font-size:13.5px;max-width:100%}
-#sp .sp-medal{width:clamp(88px,26vw,116px)}
-#sp .sp-go{padding:7px 8px 7px 22px;font-size:14.5px}
-#sp .sp-go svg{width:36px;height:36px}
+#sp .sp-grade{background:linear-gradient(0deg,rgba(4,7,20,.97) 0%,rgba(4,7,20,.9) 34%,rgba(4,7,20,.45) 60%,rgba(4,7,20,.16) 100%),radial-gradient(ellipse at 85% 8%,rgba(245,184,61,.22),transparent 55%)}
+#sp .sp-img{object-position:58% 45%}
+#sp .sp-stage{justify-content:center;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+#sp .sp-in{align-items:center;text-align:center;width:100%;transform-origin:center bottom}
+#sp .sp-medal{width:clamp(88px,min(28vw,calc(var(--u)*17)),132px)}
+#sp .sp-h{font-size:clamp(50px,min(18vw,calc(var(--u)*14)),110px)}
+html[lang="gu"] #sp .sp-h{font-size:clamp(40px,min(14vw,calc(var(--u)*11)),92px)}
+#sp .sp-nm{font-size:clamp(19px,min(6vw,calc(var(--u)*4.4)),32px)}
+html[lang="gu"] #sp .sp-nm{font-size:clamp(17px,min(5vw,calc(var(--u)*3.8)),28px)}
+#sp .sp-ct{font-size:14px;max-width:28em}
+#sp .sp-go{padding:7px 8px 7px 24px;font-size:15px}
+#sp .sp-go svg{width:38px;height:38px}
 #sp .sp-skip{padding:7px 15px;font-size:12.5px}
 #sp.go .sp-cam{filter:none}
 }
-@media(max-width:700px) and (max-height:660px){
-#sp .sp-medal{width:84px}
-#sp .sp-ct{display:none}
-}
-@media(max-width:700px) and (max-height:540px){
-#sp .sp-medal{width:66px;margin-bottom:10px}
-#sp .sp-h{font-size:clamp(40px,13vw,64px)}
-html[lang="gu"] #sp .sp-h{font-size:clamp(34px,11vw,54px)}
-#sp .sp-nm{font-size:18px}
-}
-@media(max-width:360px){
-#sp .sp-stage{padding-left:18px;padding-right:18px}
-#sp .sp-go{font-size:14px;padding-left:18px}
-}
+@media(max-width:700px) and (max-height:620px){#sp .sp-ct{display:none}}
+/* ===== LANDSCAPE PHONE ===== */
 @media(orientation:landscape) and (max-height:520px){
 #sp{--bar:calc(var(--u)*9)}
-#sp .sp-stage{display:grid;grid-template-columns:auto 1fr;column-gap:clamp(18px,4vw,40px);align-content:center;justify-content:start;align-items:center;padding-top:var(--bar);padding-bottom:var(--bar)}
-#sp .sp-medal{grid-column:1;grid-row:1/span 4;width:clamp(72px,calc(var(--u)*34),130px);margin:0}
-#sp .sp-h,#sp .sp-nm,#sp .sp-ct,#sp .sp-go{grid-column:2;justify-self:start}
+#sp .sp-grade{background:linear-gradient(90deg,rgba(4,7,20,.94) 0%,rgba(4,7,20,.72) 45%,rgba(4,7,20,.16) 80%,rgba(4,7,20,.34) 100%),radial-gradient(ellipse at 85% 8%,rgba(245,184,61,.28),transparent 55%)}
+#sp .sp-stage{justify-content:flex-start;align-items:center;padding-left:max(24px,6vw,env(safe-area-inset-left));padding-right:max(24px,6vw,env(safe-area-inset-right))}
+#sp .sp-in{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:clamp(16px,4vw,40px);align-items:center;text-align:left;width:auto;transform-origin:left center}
+#sp .sp-medal{grid-column:1;grid-row:1/span 3;width:clamp(72px,calc(var(--u)*34),130px);margin:0}
+#sp .sp-h,#sp .sp-nm,#sp .sp-go{grid-column:2;justify-self:start}
 #sp .sp-h{font-size:clamp(38px,calc(var(--u)*17),80px)}
 html[lang="gu"] #sp .sp-h{font-size:clamp(34px,calc(var(--u)*14),68px)}
 #sp .sp-nm{font-size:clamp(16px,calc(var(--u)*5.5),26px)}
-#sp .sp-go{margin-top:12px;padding:5px 6px 5px 20px;font-size:14px}
+html[lang="gu"] #sp .sp-nm{font-size:clamp(15px,calc(var(--u)*4.6),22px)}
+#sp .sp-go{margin-top:10px;padding:5px 6px 5px 20px;font-size:14px}
 #sp .sp-go svg{width:32px;height:32px}
 #sp .sp-skip{padding:5px 12px}
+}
+@media(prefers-reduced-motion:reduce){#sp *{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}#sp .sp-bk,#sp .sp-grain{display:none}}
+/* ===== SITE FIT: koi hissa cut/overflow na ho ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:clip}
+body{max-width:100%;overflow-x:clip}
+main,section,footer,.hd,.wrap{max-width:100%}
+img,video,canvas{max-width:100%}
+h1,h2,h3,h4,p,li,dt,dd,small,label{overflow-wrap:break-word}
+.g2>*,.g3>*,.fg>*,.stats>*,.hdi>*{min-width:0}
+.btn{max-width:100%;overflow-wrap:break-word}
+.ft a,.ft p,.cp{overflow-wrap:anywhere;word-break:break-word}
+.mq{max-width:100%;overflow:hidden}
+.strip{max-width:100%}
+@media(max-width:700px){
+.brand{min-width:0;max-width:100%}
+.brand>span{min-width:0;overflow-wrap:break-word}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.btn{white-space:normal;text-align:center}
 }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["EducationalOrganization", "School"], "@id": "https://saraswati-ktpatelschool.com/#school", "name": "Saraswati & K.T. Patel School", "url": "https://saraswati-ktpatelschool.com/", "inLanguage": ["en", "gu"], "logo": "https://saraswati-ktpatelschool.com/assets/images/NEW LOGO.jpg", "image": "https://saraswati-ktpatelschool.com/assets/images/building.webp", "telephone": ["+916359343434", "+916359818181"], "email": ["saraswatividhyalaya2412@gmail.com", "ktpatelengmedschool2012@gmail.com"], "address": {"@type": "PostalAddress", "streetAddress": "10, Ranchhodray Nagar, Near Uma Tenament, Near Talav, Jagatpur Road, Chandlodiya", "addressLocality": "Ahmedabad", "addressRegion": "Gujarat", "postalCode": "382481", "addressCountry": "IN"}, "sameAs": ["https://www.facebook.com/SaraswatiKtpatelschool", "https://www.instagram.com/saraswati_ktpatelschool/", "https://www.youtube.com/c/KTPATELENGLISHSCHOOL"]}, {"@type": "WebSite", "@id": "https://saraswati-ktpatelschool.com/#website", "url": "https://saraswati-ktpatelschool.com/", "name": "Saraswati & K.T. Patel School", "inLanguage": ["en", "gu"]}]}</script></head><body>
@@ -128,17 +138,17 @@ html[lang="gu"] #sp .sp-h{font-size:clamp(34px,calc(var(--u)*14),68px)}
     <div class="sp-tint"></div><div class="sp-grade"></div><div class="sp-rays"></div><div class="sp-leak"></div>
     <div class="sp-px p2" id="spBk"></div>
     <div class="sp-vig"></div><div class="sp-grain"></div>
-    <div class="sp-px p3"><div class="sp-stage">
+    <div class="sp-px p3"><div class="sp-stage"><div class="sp-in" id="spIn">
       <div class="sp-medal"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="spGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".5" stop-color="#F5B83D"/><stop offset="1" stop-color="#b9780c"/></linearGradient></defs><circle class="h" cx="50" cy="50" r="44"/><circle class="g" cx="50" cy="50" r="48.5" pathLength="1"/></svg><img src="assets/images/NEW LOGO.jpg" width="112" height="112" alt="Saraswati &amp; K.T. Patel School logo"></div>
-      <h1 class="sp-h"><span class="sp-en"><span class="sw" style="--i:0"><span>Welcome</span></span></span><span class="sp-gu" lang="gu"><span class="sw" style="--i:0"><span>સ્વાગત</span></span><span class="sw" style="--i:1"><span>છે</span></span></span></h1>
+      <h1 class="sp-h"><span class="sp-en"><span class="sw" style="--i:0"><span>Welcome</span></span></span><span class="sp-gu" lang="gu"><span class="sw" style="--i:0"><span>સ્વાગત</span></span> <span class="sw" style="--i:1"><span>છે</span></span></span></h1>
       <p class="sp-nm"><span class="sp-en">to Saraswati &amp; K.T. Patel School</span><span class="sp-gu" lang="gu">સરસ્વતી અને કે.ટી. પટેલ સ્કૂલમાં</span></p>
       <p class="sp-ct"><span class="sp-en">Chandlodiya, Ahmedabad. Thirty years of building knowledge and inspiring futures.</span><span class="sp-gu" lang="gu">ચાંદલોડિયા, અમદાવાદ. ત્રીસ વર્ષથી જ્ઞાનનું નિર્માણ અને ભવિષ્યને પ્રેરણા.</span></p>
       <button class="sp-go" id="spEnter" type="button"><span class="sp-en">Enter the school</span><span class="sp-gu" lang="gu">શાળામાં પ્રવેશ કરો</span><svg viewBox="0 0 40 40" aria-hidden="true"><g transform="rotate(-90 20 20)"><circle class="t" cx="20" cy="20" r="17"/><circle class="f" cx="20" cy="20" r="17" pathLength="1"/></g><path class="ar" d="M14.5 20h10.5m-4.2-4.2L25 20l-4.2 4.2"/></svg></button>
-    </div></div>
+    </div></div></div>
     <div class="sp-lid t"></div><div class="sp-lid b"></div>
   </div>
   <button class="sp-skip" id="spSkip" type="button"><span class="sp-en">Skip</span><span class="sp-gu" lang="gu">છોડો</span></button>
-    <div class="sp-flash"></div>
+  <div class="sp-flash"></div>
 </div>
 <script>
 (function(){
@@ -154,6 +164,26 @@ html[lang="gu"] #sp .sp-h{font-size:clamp(34px,calc(var(--u)*14),68px)}
     d.style.cssText='left:'+(Math.random()*100)+'%;top:'+(25+Math.random()*70)+'%;width:'+s+'px;height:'+s+'px;--o:'+(.18+Math.random()*.45).toFixed(2)+';--dx:'+Math.round(Math.random()*80-40)+'px;animation-duration:'+(7+Math.random()*9)+'s;animation-delay:'+(1.5+Math.random()*6)+'s;filter:blur('+(s>30?3:1)+'px)';
     bk.appendChild(d);
   }
+  /* FIT: content kisi bhi screen par bars ke beech poora dikhe */
+  var stage=sp.querySelector('.sp-stage'),inn=document.getElementById('spIn');
+  function fit(){
+    if(!stage||!inn)return;
+    inn.style.setProperty('--fit','1');
+    var cs=getComputedStyle(stage);
+    var aH=stage.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
+    var aW=stage.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+    var h=inn.offsetHeight||1,w=inn.scrollWidth||1;
+    var k=Math.min(1,aH/h,aW/w);
+    if(k<1)k=Math.max(.45,k*.97);
+    inn.style.setProperty('--fit',k.toFixed(3));
+  }
+  fit();
+  window.addEventListener('resize',fit);
+  window.addEventListener('orientationchange',function(){setTimeout(fit,200)});
+  window.addEventListener('load',fit);
+  if(window.visualViewport)window.visualViewport.addEventListener('resize',fit);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+  setTimeout(fit,300);setTimeout(fit,1200);setTimeout(fit,2600);
   var tx=0,ty=0,cx=0,cy=0,raf=0,moved=false;
   function loop(){
     if(!moved){var t=Date.now();tx=Math.sin(t/2600)*.6;ty=Math.cos(t/3200)*.4}
@@ -178,7 +208,7 @@ html[lang="gu"] #sp .sp-h{font-size:clamp(34px,calc(var(--u)*14),68px)}
   document.getElementById('spEnter').addEventListener('click',enter);
   document.addEventListener('keydown',function(e){if(e.key==='Escape'||e.key==='Enter')enter()});
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  setTimeout(enter,reduce?1800:7200);
+  setTimeout(enter,reduce?1800:7600);
 })();
 </script>
 <!-- ===== WELCOME SPLASH END ===== -->
